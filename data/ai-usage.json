@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-07T14:09:20+08:00",
+  "updated_at": "2026-12-07T15:09:10+08:00",
   "tools": {
     "codex": {
       "daily": [
@@ -947,17 +947,17 @@
         },
         {
           "date": "2026-12-07",
-          "tokens": 2267484,
-          "input": 368844,
-          "output": 9578,
-          "cache_read": 1889024,
+          "tokens": 2469695,
+          "input": 401511,
+          "output": 10418,
+          "cache_read": 2057728,
           "cache_write": 0,
           "reasoning": 38,
-          "active_ms": 650803
+          "active_ms": 756802
         }
       ],
-      "active_ms": 3181799945,
-      "sessions": 4993,
+      "active_ms": 3181905944,
+      "sessions": 4994,
       "max_concurrent_sessions": 21
     },
     "dsh": {
