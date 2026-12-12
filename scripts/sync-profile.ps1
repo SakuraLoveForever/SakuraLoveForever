@@ -2,7 +2,8 @@ param(
     [switch]$Publish,
     [switch]$InstallTask,
     [switch]$RemoveTask,
-    [switch]$CodexActivity
+    [switch]$CodexActivity,
+    [switch]$Reloaded
 )
 
 $ErrorActionPreference = 'Stop'
@@ -84,28 +85,70 @@ try {
         $dirty = & git status --porcelain
         if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect the Git working tree.' }
         if ($dirty) { throw 'Working tree is not clean; scheduled publication skipped.' }
+        $scriptHash = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash
+        try {
+            Invoke-NativeLogged 'git' @('pull', '--rebase', 'origin', 'main') 'Cannot synchronize before collection.'
+        } catch {
+            Invoke-NativeLogged 'git' @('rebase', '--abort') '' -AllowFailure
+            throw 'Cannot synchronize before collection; retained the existing local commits.'
+        }
+        if ((Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash -ne $scriptHash) {
+            if ($Reloaded) { throw 'Publisher changed again after reload; retry with the current version.' }
+            # PowerShell has already parsed this file; load an updated publisher in a new process once.
+            $reloadArguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $PSCommandPath, '-Publish', '-Reloaded')
+            if ($CodexActivity) { $reloadArguments += '-CodexActivity' }
+            $lock.Dispose()
+            $lock = $null
+            $previousPreference = $ErrorActionPreference
+            try {
+                $ErrorActionPreference = 'Continue'
+                & (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe') @reloadArguments
+                $reloadExit = $LASTEXITCODE
+            } finally {
+                $ErrorActionPreference = $previousPreference
+            }
+            exit $reloadExit
+        }
     }
     $collectionFailures = @()
+    $artifacts = @()
     if ($CodexActivity) {
-        $artifacts = @()
         $collectors = @(
-            @{ Script = 'codex_activity.py'; Assets = @('assets/codex-activity-daily.svg', 'assets/codex-activity-weekly.svg', 'assets/codex-activity-cumulative.svg') },
-            @{ Script = 'codex_plans.py'; Assets = @('assets/codex-plan-timeline.svg') }
+            @{ Script = 'codex_activity.py'; Arguments = @(); Assets = @('assets/codex-activity-daily.svg', 'assets/codex-activity-weekly.svg', 'assets/codex-activity-cumulative.svg') },
+            @{ Script = 'codex_plans.py'; Arguments = @(); Assets = @('assets/codex-plan-timeline.svg') }
         )
-        foreach ($collector in $collectors) {
-            try {
-                Invoke-NativeLogged 'python' @((Join-Path $PSScriptRoot $collector.Script)) "$($collector.Script) failed; inspect the local log."
-                $artifacts += $collector.Assets
-            } catch {
-                $collectionFailures += $_.Exception.Message
-                "$(Get-Date -Format o) $($_.Exception.Message)" | Out-File -FilePath $logFile -Append -Encoding utf8
-            }
-        }
         $commitMessage = 'chore: refresh Codex activity and plan timeline [skip ci]'
     } else {
-        Invoke-NativeLogged 'python' @((Join-Path $PSScriptRoot 'profile_stats.py'), 'collect', '--codex-only') 'Collection failed; inspect the local log.'
-        $artifacts = @('data/ai-usage.json', 'data/badges/codex-tokens.json', 'data/badges/codex-time.json', 'data/badges/updated.json', 'assets/ai-usage.png', 'assets/codex-overview.svg')
-        $commitMessage = 'chore: refresh local Codex usage [skip ci]'
+        $collectors = @(
+            @{ Script = 'profile_stats.py'; Arguments = @('collect', '--codex-only'); Assets = @('data/ai-usage.json', 'data/badges/codex-tokens.json', 'data/badges/codex-time.json', 'data/badges/updated.json', 'assets/ai-usage.png', 'assets/codex-overview.svg') },
+            @{ Script = 'codex_activity.py'; Arguments = @(); Assets = @('assets/codex-activity-daily.svg', 'assets/codex-activity-weekly.svg', 'assets/codex-activity-cumulative.svg') }
+        )
+        $commitMessage = 'chore: refresh Codex usage and account activity [skip ci]'
+    }
+    foreach ($collector in $collectors) {
+        $previousArtifacts = @()
+        try {
+            foreach ($asset in $collector.Assets) {
+                $path = Join-Path $repoRoot $asset
+                $saved = @{ Path = $path; Existed = (Test-Path -LiteralPath $path -PathType Leaf); Bytes = $null }
+                if ($saved.Existed) { $saved.Bytes = [System.IO.File]::ReadAllBytes($path) }
+                $previousArtifacts += $saved
+            }
+            Invoke-NativeLogged 'python' (@((Join-Path $PSScriptRoot $collector.Script)) + $collector.Arguments) "$($collector.Script) failed; inspect the local log."
+            $artifacts += $collector.Assets
+        } catch {
+            $collectionFailure = $_.Exception.Message
+            # Discard only this collector's partial outputs, preserving the pre-call bytes.
+            foreach ($saved in $previousArtifacts) {
+                if ($saved.Existed) {
+                    [System.IO.File]::WriteAllBytes($saved.Path, $saved.Bytes)
+                } elseif (Test-Path -LiteralPath $saved.Path -PathType Leaf) {
+                    Remove-Item -LiteralPath $saved.Path -Force
+                }
+            }
+            $collectionFailures += $collectionFailure
+            "$(Get-Date -Format o) $collectionFailure" | Out-File -FilePath $logFile -Append -Encoding utf8
+        }
     }
     if ($Publish -and $artifacts.Count -gt 0) {
         & git add -- @artifacts

@@ -184,8 +184,32 @@ class ProfileReadmeTests(unittest.TestCase):
             with self.subTest(src=attrs["src"]):
                 self.assertIn(("p", {"align": "center"}), stack)
                 self.assertNotIn("details", [tag for tag, _ in stack])
-                if attrs["src"].startswith("metrics."):
+                if attrs["src"] in {"metrics.plugin.stars.svg", "metrics.plugin.isocalendar.svg"}:
+                    self.assertEqual(attrs.get("width"), "48%")
+                    self.assertEqual(attrs.get("align"), "middle")
+                    self.assertNotIn("height", attrs)
+                elif attrs["src"].startswith("metrics."):
                     self.assertNotIn("width", attrs)
+
+    def test_recent_stars_and_isocalendar_form_one_independent_pair(self):
+        expected = ["metrics.plugin.stars.svg", "metrics.plugin.isocalendar.svg"]
+        pairs = []
+        for match in re.finditer(r"<p\b[^>]*>.*?</p>", self.readme, re.S):
+            paragraph = ProfileHTML()
+            paragraph.feed(match.group())
+            if any(attrs.get("src") in expected for attrs, _ in paragraph.images):
+                pairs.append((match, paragraph.images))
+        self.assertEqual(len(pairs), 1)
+        match, images = pairs[0]
+        self.assertEqual([attrs["src"] for attrs, _ in images], expected)
+        for attrs, stack in images:
+            self.assertEqual(stack, [("p", {"align": "center"})])
+            self.assertEqual(attrs.get("width"), "48%")
+            self.assertEqual(attrs.get("align"), "middle")
+            self.assertNotIn("height", attrs)
+            self.assertNotIn("style", attrs)
+        gap = re.search(r'<img\b[^>]*>(.*?)<img\b', match.group(), re.S).group(1)
+        self.assertTrue(gap.isspace())
 
     def test_third_party_cards_keep_two_visual_width_pairs_and_six_language_compact(self):
         expected_rows = [["GitHub 综合统计", "GitHub 连续贡献统计"],

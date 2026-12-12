@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1172" height="302" viewBox="0 0 1172 302" role="img" aria-labelledby="activity-weekly-title activity-weekly-description">
 <title id="activity-weekly-title">Codex Token 活动 · 每周 Token · 周一开始 · 账号接口</title>
-<desc id="activity-weekly-description">2025-12-08 至 2026-12-12。账号接口统计，非本机日志统计。每日色阶以窗口内最高日用量分级，周图包含最后一个未完成周。窗口内累计 30,115,355,341 Token · 账号累计 30,115,355,341。</desc>
+<desc id="activity-weekly-description">2025-12-08 至 2026-12-12。账号接口统计，非本机日志统计。每日色阶以窗口内最高日用量分级，周图包含最后一个未完成周。窗口内累计 30,692,285,972 Token · 账号累计 30,692,285,972。</desc>
 <rect x="1" y="1" width="1170" height="300" rx="16" fill="#161B27" stroke="#2A3346"/>
 <g font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif">
 <text x="64" y="44" fill="#E8EDF8" font-size="23" text-anchor="start" font-weight="600">Codex · 账号活动</text>
@@ -58,7 +58,7 @@
 <rect x="1044" y="197" width="16" height="43" rx="4" fill="#BB9AF7"><title>2026-11-16 · 3,077,614,411</title></rect>
 <rect x="1064" y="173" width="16" height="67" rx="4" fill="#BB9AF7"><title>2026-11-23 · 4,770,258,731</title></rect>
 <rect x="1084" y="198" width="16" height="42" rx="4" fill="#BB9AF7"><title>2026-11-30 · 3,012,010,987</title></rect>
-<rect x="1104" y="238" width="16" height="2" rx="4" fill="#BB9AF7"><title>2026-12-07 · 1,433,308</title></rect>
+<rect x="1104" y="232" width="16" height="8" rx="4" fill="#BB9AF7"><title>2026-12-07 · 578,363,939</title></rect>
 <text x="64" y="263" fill="#B1BCD1" font-size="15" text-anchor="start" font-weight="400">2025-12-08 — 2026-12-12</text>
 <text x="1108" y="282" fill="#B1BCD1" font-size="12" text-anchor="end" font-weight="400">数据源：Codex 账号接口</text>
 </g>

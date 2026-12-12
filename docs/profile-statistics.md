@@ -22,7 +22,7 @@ Codex 账号接口 → codex_activity.py → profile_render.account_activity →
 - `profile_io.py`：时区、非负整数校验、原子文本写入与时长格式，共用基础能力，不依赖任何采集器。
 - `profile_render.py`：纯数据到 SVG 的视图层。无网络、日志扫描、文件写入或系统时钟依赖；使用设计系统中的静态深色卡面和可访问标题说明。
 - `profile_stats.py`、`codex_activity.py`、`codex_plans.py`：保留现有命令入口，分别负责独立来源的读取、校验和落盘；不把多个来源相加。
-- `sync-profile.ps1`：只发布各采集器明确列出的产物。每小时任务同时发布本机 Codex 徽章、总览与原生年度 PNG；每日任务仍只负责账号活动和套餐时间线。失败隔离、工作区检查和历史保护不变。
+- `sync-profile.ps1`：只发布各采集器明确列出的产物。每小时任务分别刷新本机 Codex 徽章、总览、原生年度 PNG 和账号活动三图；每日任务继续刷新账号活动与套餐时间线。单个来源失败会恢复其调用前产物，仍发布另一来源的成功结果，并返回失败供后续重试。
 
 `assets/codex-overview.svg` 的大数字是本机 Codex 日志累计 Token 和会话活跃时长；右侧柱图取快照日期向前 **30 个北京时间自然日**，包含快照当日，不等同于 30 个有记录的日期。缺少日期以零绘制，悬停柱查看日期及准确数值。Token 含缓存，与账号接口、DSH、Bailian 及 OpenAI API 徽章口径不同，不合并。空历史如实显示零值；旧快照不会伪装成今天的数据。
 
@@ -33,7 +33,7 @@ python scripts/profile_stats.py render
 python -m unittest discover -s tests -v
 ```
 
-`render` 仅重生成保存快照对应的徽章及本机总览，不读取账号或套餐数据。CI 在 Python 3.14 下执行测试与离线重渲染，并检查 `data/badges` 和 `assets/codex-overview.svg` 一致；CI 没有写权限。账号三图仍由每日采集时渲染，未额外公开账号原始快照。运行环境无新增依赖，现有 CLI、GitHub 原生 Markdown 和 Python 标准库继续复用；自绘仅限缺失的本机总览及已有账号图的统一排版。
+`render` 仅重生成保存快照对应的徽章及本机总览，不读取账号或套餐数据。CI 在 Python 3.14 下执行测试与离线重渲染，并检查 `data/badges` 和 `assets/codex-overview.svg` 一致；CI 没有写权限。账号三图由每小时及每日任务采集时渲染，未额外公开账号原始快照。运行环境无新增依赖，现有 CLI、GitHub 原生 Markdown 和 Python 标准库继续复用；自绘仅限缺失的本机总览及已有账号图的统一排版。
 
 此目录用于开发。升级不会自动改变独立发布副本、Windows 计划任务或远端；通过审核后再单独部署到发布副本，才会影响线上主页及后续自动生成的样式。
 
@@ -95,7 +95,7 @@ try {
 
 ## 持续自动同步
 
-采用 **Windows 任务计划程序，每小时一次**。每小时任务执行 `collect --codex-only`，从本机 Codex 日志更新 token、使用时长和年度图。DeepSeek Harness 与百炼沿用已发布汇总，手动执行 `collect` 可采集全部工具。采集日期固定使用 Asia/Shanghai。电脑开机且用户登录时运行，错过的执行在恢复后补跑。每次运行都会读取本机仍保留的全部受支持 Codex 历史日志，补入两次运行之间的用量。采集后提交、推送 Codex 汇总 JSON、两个 Codex 徽章、采集时间和原生 PNG。先采集并保存本地提交，再拉取远程并推送，GitHub 暂时断网会保留本地采集结果。
+采用 **Windows 任务计划程序，每小时一次**。每小时任务分别执行 `collect --codex-only` 和账号活动采集，从本机 Codex 日志更新 token、使用时长、年度图与总览，并刷新账号每日、每周、累计三图。DeepSeek Harness 与百炼沿用已发布汇总，手动执行 `collect` 可采集全部工具。采集日期固定使用 Asia/Shanghai。电脑开机且用户登录时运行，错过的执行在恢复后补跑。每次运行都会读取本机仍保留的全部受支持 Codex 历史日志，补入两次运行之间的用量。发布时先检查干净的 `main` 并同步远端代码；发布脚本自身更新时释放锁，以新进程重新加载一次。然后独立采集两个来源，失败来源恢复调用前产物，成功来源照常提交；推送前再次同步并发远端更新。初始同步失败时不采集，推送失败时保留本地提交，下次运行重试。
 
 ```powershell
 # 安装或更新每小时任务（普通用户权限，隐藏运行）。
@@ -124,7 +124,7 @@ GitHub 的 Profile statistics checks 工作流运行测试并检查徽章数据�
 
 主页的每日、每周和累计图使用 [Codex App Server 的账号用量接口](https://learn.chatgpt.com/docs/app-server#7-token-usage-chatgpt)。每天沿用接口提供的日期，每周从周一开始，累计折线相加图表窗口内的记录。累计图也会单独展示账号累计总量（若接口提供）。公开仓库仅保存三张汇总 SVG。点击每日图可打开原图，悬停格子显示接口返回的日期和按日用量。
 
-本机任务 `SakuraLoveForever-CodexActivity` 每天北京时间 **00:00** 运行，在电脑开机并登录 Windows 后补跑错过的执行。使用本机 `codex` CLI 已登录的 ChatGPT 账号、网络和 Git 凭证，要求干净的 `main` 工作区。读取失败时保留已发布图表，日志位于 `%LOCALAPPDATA%/SakuraLoveForever/codex-activity-sync.log`。这个任务独立于上述每小时的日志统计。
+本机任务 `SakuraLoveForever-CodexActivity` 每天北京时间 **00:00** 运行，在电脑开机并登录 Windows 后补跑错过的执行。使用本机 `codex` CLI 已登录的 ChatGPT 账号、网络和 Git 凭证，要求干净的 `main` 工作区。读取失败时保留已发布图表，日志位于 `%LOCALAPPDATA%/SakuraLoveForever/codex-activity-sync.log`。这个每日任务继续独立刷新账号三图及套餐时间线；每小时任务也刷新账号三图，但不刷新套餐时间线。
 
 该午夜任务也运行 `scripts/codex_plans.py`，更新徽章下方的 `assets/codex-plan-timeline.svg`。时间线读取默认 `~/.codex/sessions` 与 `~/.codex/archived_sessions` 中的普通和 `.jsonl.zst` 日志，仅采纳 Codex 配额事件里的 `plus`、`prolite`、`pro`，分别展示为 Plus、Pro 100、Pro 200。扫描使用 Python **3.14+** 的标准库 `compression.zstd`，逐帧读取压缩历史。
 
