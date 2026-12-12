@@ -25,5 +25,6 @@ jobs:
           filename: metrics.plugin.stars.svg
           base: ""
           plugin_stars: yes
-          plugin_stars_limit: 6
+          plugin_stars_limit: 12
+          config_display: large
           config_timezone: Asia/Shanghai

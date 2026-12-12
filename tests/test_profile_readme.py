@@ -171,7 +171,6 @@ class ProfileReadmeTests(unittest.TestCase):
     def test_github_small_images_are_centered_with_followers_at_bottom(self):
         expected = [
             "metrics.plugin.calendar.full.svg", "metrics.languages.svg", "metrics.plugin.stars.svg",
-            "metrics.plugin.isocalendar.svg",
             "https://github-stats-extended.vercel.app/api?username=SakuraLoveForever&theme=tokyonight&hide_border=true&card_width=495",
             "https://github-readme-streak-stats.herokuapp.com?user=SakuraLoveForever&theme=tokyonight&hide_border=true&short_numbers=true",
             "https://github-stats-extended.vercel.app/api/top-langs/?username=SakuraLoveForever&layout=compact&langs_count=6&card_width=315&theme=tokyonight&hide_border=true",
@@ -186,15 +185,15 @@ class ProfileReadmeTests(unittest.TestCase):
             with self.subTest(src=attrs["src"]):
                 self.assertIn(("p", {"align": "center"}), stack)
                 self.assertNotIn("details", [tag for tag, _ in stack])
-                if attrs["src"] in {"metrics.plugin.stars.svg", "metrics.plugin.isocalendar.svg"}:
-                    self.assertEqual(attrs.get("width"), "48%")
-                    self.assertEqual(attrs.get("align"), "middle")
+                if attrs["src"] == "metrics.plugin.stars.svg":
+                    self.assertEqual(attrs.get("width"), "100%")
                     self.assertNotIn("height", attrs)
                 elif attrs["src"].startswith("metrics."):
                     self.assertNotIn("width", attrs)
 
-    def test_recent_stars_and_isocalendar_form_one_independent_pair(self):
-        expected = ["metrics.plugin.stars.svg", "metrics.plugin.isocalendar.svg"]
+    def test_recent_stars_use_a_full_width_two_column_image_without_isocalendar(self):
+        expected = ["metrics.plugin.stars.svg"]
+        self.assertNotIn("metrics.plugin.isocalendar.svg", self.readme)
         pairs = []
         for match in re.finditer(r"<p\b[^>]*>.*?</p>", self.readme, re.S):
             paragraph = ProfileHTML()
@@ -206,12 +205,21 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertEqual([attrs["src"] for attrs, _ in images], expected)
         for attrs, stack in images:
             self.assertEqual(stack, [("p", {"align": "center"})])
-            self.assertEqual(attrs.get("width"), "48%")
-            self.assertEqual(attrs.get("align"), "middle")
+            self.assertEqual(attrs.get("width"), "100%")
             self.assertNotIn("height", attrs)
             self.assertNotIn("style", attrs)
-        gap = re.search(r'<img\b[^>]*>(.*?)<img\b', match.group(), re.S).group(1)
-        self.assertTrue(gap.isspace())
+        svg = ElementTree.parse(ROOT / "metrics.plugin.stars.svg").getroot()
+        self.assertIn("large", svg.attrib["class"].split())
+        self.assertEqual(svg.attrib["width"], "960")
+        ns = {"html": "http://www.w3.org/1999/xhtml"}
+        names = [node.text for node in svg.findall('.//html:div[@class="name"]/html:span[1]', ns)]
+        self.assertEqual(len(names), 12)
+        self.assertEqual(len(set(names)), 12)
+        styles = "".join(svg.itertext())
+        self.assertIn(".largeable-width-half{width:50%}", styles)
+        workflow = (ROOT / ".github/workflows/stars.yml").read_text(encoding="utf-8")
+        self.assertIn("plugin_stars_limit: 12", workflow)
+        self.assertIn("config_display: large", workflow)
 
     def test_third_party_cards_keep_two_visual_width_pairs_and_six_language_compact(self):
         expected_rows = [["GitHub 综合统计", "GitHub 连续贡献统计"],
@@ -318,7 +326,7 @@ class ProfileReadmeTests(unittest.TestCase):
                        "aliyun-tokens.json", "openai-tokens.json", "https://platform.openai.com/usage",
                        "assets/codex-activity-weekly.svg", "assets/codex-activity-cumulative.svg",
                        "assets/ai-usage.png", "profile-3d-contrib/profile-night-rainbow.svg",
-                       "metrics.languages.svg", "metrics.plugin.stars.svg", "metrics.plugin.isocalendar.svg",
+                       "metrics.languages.svg", "metrics.plugin.stars.svg",
                        "metrics.plugin.people.followers.svg", "github-stats-extended.vercel.app/api?",
                        "github-stats-extended.vercel.app/api/top-langs/?",
                        "github-readme-streak-stats.herokuapp.com", "stats-cards-hk5o.vercel.app/api/github"]:

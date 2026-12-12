@@ -40,8 +40,7 @@
 </p>
 
 <p align="center">
-  <img src="metrics.plugin.stars.svg" alt="最近 Star 的仓库" width="48%" align="middle">
-  <img src="metrics.plugin.isocalendar.svg" alt="GitHub 等距贡献日历" width="48%" align="middle">
+  <img src="metrics.plugin.stars.svg" alt="最近 Star 的仓库（两列，最多 12 个）" width="100%">
 </p>
 
 <p align="center">
