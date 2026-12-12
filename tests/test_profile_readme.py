@@ -119,7 +119,7 @@ class ProfileReadmeTests(unittest.TestCase):
         lines = parse_qs(urlsplit(src).query)["lines"][0].split(";")
         self.assertEqual([line.strip() for line in lines], ORIGINAL_LINES)
         self.assertEqual(self.readme.count("readme-typing-svg.demolab.com"), 1)
-        self.assertLess(self.readme.index(src), self.readme.index("assets/sakura-cover.svg"))
+        self.assertLess(self.readme.index(src), self.readme.index('href="#github-日常"'))
 
     def test_reduced_motion_uses_local_static_lines_in_the_original_order(self):
         source, stack = self.html.sources[0]
@@ -326,25 +326,9 @@ class ProfileReadmeTests(unittest.TestCase):
         images += re.findall(r"!\[[^\]]*\]\(([^)]+)\)", self.readme)
         self.assertEqual(len(images), len(set(images)))
 
-    def test_original_cover_is_accessible_self_contained_and_static(self):
-        svg = ElementTree.parse(ROOT / "assets/sakura-cover.svg").getroot()
-        ns = "{http://www.w3.org/2000/svg}"
-        self.assertEqual(svg.attrib["viewBox"], "0 0 1200 440")
-        self.assertEqual(svg.attrib.get("role"), "img")
-        ids = {node.attrib.get("id"): node for node in svg.iter() if node.attrib.get("id")}
-        for id_ in svg.attrib["aria-labelledby"].split():
-            self.assertIn(id_, ids)
-            self.assertTrue("".join(ids[id_].itertext()).strip())
-        self.assertIsNotNone(svg.find(ns + "title"))
-        self.assertIsNotNone(svg.find(ns + "desc"))
-        self.assertIn("SakuraLoveForever", "".join(svg.itertext()))
-        for node in svg.iter():
-            self.assertNotIn(node.tag, {ns + tag for tag in
-                                     ("script", "foreignObject", "animate", "animateTransform", "set", "image")})
-            for attr, value in node.attrib.items():
-                self.assertFalse(attr.lower().startswith("on"))
-                if attr.endswith("href"):
-                    self.assertTrue(value.startswith("#"))
+    def test_navigation_follows_typing_without_a_cover(self):
+        self.assertNotIn("sakura-cover.svg", self.readme)
+        self.assertRegex(self.readme, r'</picture>\s*</a>\s*</div>\s*<p align="center">\s*<a href="#github-日常">')
 
 
 if __name__ == "__main__":

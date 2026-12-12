@@ -9,10 +9,6 @@
 </div>
 
 <p align="center">
-  <img src="assets/sakura-cover.svg" alt="SakuraLoveForever · Sakura最好了。四月东京夜樱与晴空塔的静态手记封面" width="1200">
-</p>
-
-<p align="center">
   <a href="#github-日常">GitHub 日常</a> ·
   <a href="#ai-使用记录">AI 使用记录</a>
 </p>
