@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="226" viewBox="0 0 900 226" role="img" aria-labelledby="codex-overview-title codex-overview-description">
 <title id="codex-overview-title">Codex 本机使用记录</title>
-<desc id="codex-overview-description">本机 Codex 日志累计 30,970,419,815 Token，会话活跃时长 943h 01m。北京时间快照 2026-12-12T14:11:55+08:00。柱图为 2026-11-13 至 2026-12-12 每日 Token，缺日期按零显示；包含缓存，不与账号接口或其他工具相加。</desc>
+<desc id="codex-overview-description">本机 Codex 日志累计 31,116,408,977 Token，会话活跃时长 946h 06m。北京时间快照 2026-12-12T15:09:31+08:00。柱图为 2026-11-13 至 2026-12-12 每日 Token，缺日期按零显示；包含缓存，不与账号接口或其他工具相加。</desc>
 <rect x="1" y="1" width="898" height="224" rx="16" fill="#161B27" stroke="#2A3346"/>
 <g font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif">
 <text x="32" y="35" fill="#E8EDF8" font-size="21" text-anchor="start" font-weight="600">Codex · 本机使用记录</text>
-<text x="32" y="59" fill="#B1BCD1" font-size="12" text-anchor="start" font-weight="400">快照 2026-12-12 14:11 · 北京时间</text>
-<text x="32" y="112" fill="#E8EDF8" font-size="32" text-anchor="start" font-weight="600">30,970,419,815</text>
+<text x="32" y="59" fill="#B1BCD1" font-size="12" text-anchor="start" font-weight="400">快照 2026-12-12 15:09 · 北京时间</text>
+<text x="32" y="112" fill="#E8EDF8" font-size="32" text-anchor="start" font-weight="600">31,116,408,977</text>
 <text x="32" y="136" fill="#B1BCD1" font-size="13" text-anchor="start" font-weight="400">累计 Token · 含缓存</text>
-<text x="32" y="177" fill="#7AA2F7" font-size="26" text-anchor="start" font-weight="600">943h 01m</text>
+<text x="32" y="177" fill="#7AA2F7" font-size="26" text-anchor="start" font-weight="600">946h 06m</text>
 <text x="32" y="199" fill="#B1BCD1" font-size="13" text-anchor="start" font-weight="400">会话活跃时长</text>
 <path d="M 440 82 V 199" stroke="#2A3346"/>
 <text x="472" y="35" fill="#E8EDF8" font-size="16" text-anchor="start" font-weight="600">近 30 日 Token</text>
-<text x="472" y="59" fill="#B1BCD1" font-size="13" text-anchor="start" font-weight="400">合计 17,693,117,609</text>
+<text x="472" y="59" fill="#B1BCD1" font-size="13" text-anchor="start" font-weight="400">合计 17,839,106,771</text>
 <path d="M 472 170 H 868" stroke="#2A3346"/>
 <rect x="472.0" y="141.65" width="9.2" height="28.35" rx="2" fill="#7AA2F7"><title>2026-11-13 · 636,058,721</title></rect>
 <rect x="485.2" y="98.12" width="9.2" height="71.88" rx="2" fill="#7AA2F7"><title>2026-11-14 · 1,612,906,154</title></rect>
@@ -42,7 +42,7 @@
 <rect x="815.2" y="168.00" width="9.2" height="2" rx="2" fill="#30394C"><title>2026-12-09 · 0</title></rect>
 <rect x="828.4" y="162.62" width="9.2" height="7.38" rx="2" fill="#7AA2F7"><title>2026-12-10 · 165,559,379</title></rect>
 <rect x="841.6" y="151.60" width="9.2" height="18.4" rx="2" fill="#7AA2F7"><title>2026-12-11 · 412,857,103</title></rect>
-<rect x="854.8" y="113.08" width="9.2" height="56.92" rx="2" fill="#7AA2F7"><title>2026-12-12 · 1,277,353,358</title></rect>
+<rect x="854.8" y="106.57" width="9.2" height="63.43" rx="2" fill="#7AA2F7"><title>2026-12-12 · 1,423,342,520</title></rect>
 <text x="472" y="190" fill="#B1BCD1" font-size="12" text-anchor="start" font-weight="400">11/13</text>
 <text x="670" y="190" fill="#B1BCD1" font-size="12" text-anchor="middle" font-weight="400">11/27</text>
 <text x="868" y="190" fill="#B1BCD1" font-size="12" text-anchor="end" font-weight="400">12/12</text>
