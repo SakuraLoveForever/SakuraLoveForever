@@ -102,7 +102,7 @@ class ProfileReadmeTests(unittest.TestCase):
                 with self.subTest(link=link):
                     self.assertIn(link[1:], anchors)
         self.assertEqual([link for link in self.html.links if link.startswith("#")],
-                         ["#ai-使用记录", "#github-日常"])
+                         ["#github-日常", "#ai-使用记录"])
         self.assertNotIn("## 四月记忆", self.readme)
         self.assertNotIn("东京的三天", self.readme)
 
@@ -164,9 +164,9 @@ class ProfileReadmeTests(unittest.TestCase):
                                if last_badge_src in match.group())
         snake_start = self.readme.rfind("<div", 0, self.readme.index(snakes[0]))
         self.assertEqual(self.readme[badge_paragraph.end():snake_start].strip(), "")
-        self.assertLess(self.readme.index(snakes[0]), self.readme.index("## AI 使用记录"))
+        self.assertLess(self.readme.index(snakes[0]), self.readme.index("## GitHub 日常"))
         snake_end = self.readme.index("</div>", self.readme.index(snakes[0])) + len("</div>")
-        self.assertEqual(self.readme[snake_end:self.readme.index("## AI 使用记录")].strip(), "")
+        self.assertEqual(self.readme[snake_end:self.readme.index("## GitHub 日常")].strip(), "")
 
     def test_github_small_images_are_centered_in_their_original_order(self):
         expected = [
@@ -276,9 +276,9 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertEqual(summaries, ["每周趋势与累计总量 · Codex 账号",
                                      "其他工具与数据徽章 · Codex / DeepSeek / OpenAI API",
                                      "Tokscale 原生可视化 · 本机日志"])
-        before_ai, rest = self.readme.split("## AI 使用记录", 1)
-        ai, github = rest.split("## GitHub 日常", 1)
-        self.assertNotIn("<details", before_ai)
+        intro, rest = self.readme.split("## GitHub 日常", 1)
+        github, ai = rest.split("## AI 使用记录", 1)
+        self.assertNotIn("<details", intro)
         self.assertEqual(ai.count("<details>"), 3)
         self.assertNotIn("<details", github)
         self.assertNotIn("<summary", github)
@@ -296,7 +296,7 @@ class ProfileReadmeTests(unittest.TestCase):
         before_waka.feed(self.readme[:match.start()])
         self.assertEqual(before_waka.stack, [])
         self.assertIn("## GitHub 日常", self.readme[:match.start()])
-        self.assertNotIn("<details", self.readme[self.readme.index("## GitHub 日常"):])
+        self.assertLess(match.end(), self.readme.index("## AI 使用记录"))
         replaced = WAKA.sub("<!--START_SECTION:waka-->\nUpdated stats\n<!--END_SECTION:waka-->",
                             self.readme)
         parsed = ProfileHTML()
