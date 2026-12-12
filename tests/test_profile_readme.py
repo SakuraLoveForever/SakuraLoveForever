@@ -168,18 +168,20 @@ class ProfileReadmeTests(unittest.TestCase):
         snake_end = self.readme.index("</div>", self.readme.index(snakes[0])) + len("</div>")
         self.assertEqual(self.readme[snake_end:self.readme.index("## GitHub 日常")].strip(), "")
 
-    def test_github_small_images_are_centered_in_their_original_order(self):
+    def test_github_small_images_are_centered_with_followers_before_waka(self):
         expected = [
             "metrics.plugin.calendar.full.svg", "metrics.languages.svg", "metrics.plugin.stars.svg",
-            "metrics.plugin.isocalendar.svg", "metrics.plugin.people.followers.svg",
+            "metrics.plugin.isocalendar.svg",
             "https://github-stats-extended.vercel.app/api?username=SakuraLoveForever&theme=tokyonight&hide_border=true&card_width=495",
             "https://github-readme-streak-stats.herokuapp.com?user=SakuraLoveForever&theme=tokyonight&hide_border=true&short_numbers=true",
             "https://github-stats-extended.vercel.app/api/top-langs/?username=SakuraLoveForever&layout=compact&langs_count=6&card_width=315&theme=tokyonight&hide_border=true",
             "https://stats-cards-hk5o.vercel.app/api/github?username=SakuraLoveForever&theme=tokyonight",
+            "metrics.plugin.people.followers.svg",
         ]
         small_images = [(attrs, stack) for attrs, stack in self.html.images
                         if attrs.get("src") in expected]
         self.assertEqual([attrs["src"] for attrs, _ in small_images], expected)
+        self.assertRegex(self.readme, r'metrics\.plugin\.people\.followers\.svg"[^>]*>\s*</p>\s*<!--START_SECTION:waka-->')
         for attrs, stack in small_images:
             with self.subTest(src=attrs["src"]):
                 self.assertIn(("p", {"align": "center"}), stack)
