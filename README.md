@@ -13,34 +13,26 @@
 </p>
 
 <p align="center">
-  <a href="#四月记忆">四月记忆</a> ·
   <a href="#ai-使用记录">AI 使用记录</a> ·
   <a href="#github-日常">GitHub 日常</a>
 </p>
 
 <p align="center">
-  <a href="https://space.bilibili.com/481036572">Bilibili</a> ·
-  <a href="https://www.xiaohongshu.com/user/profile/5e72db210000000001000d66">小红书</a> ·
-  <a href="https://www.luogu.com.cn/user/233253">洛谷</a>&nbsp;
+  <a href="https://space.bilibili.com/481036572"><img src="https://img.shields.io/badge/Bilibili-B%E7%AB%99-00A1D6?logo=bilibili&logoColor=white" alt="Bilibili 个人主页"></a>
+  <a href="https://www.xiaohongshu.com/user/profile/5e72db210000000001000d66"><img src="https://img.shields.io/badge/小红书-FF0000?logo=rednote&logoColor=white" alt="小红书个人主页"></a>
+  <a href="https://www.luogu.com.cn/user/233253"><img src="https://img.shields.io/badge/Luogu-%E6%B4%9B%E8%B0%B7-26A641?logo=luogu&logoColor=white" alt="洛谷个人主页"></a>
   <a href="https://codeforces.com/profile/Sakura_Love"><img src="assets/codeforces.svg" alt="Codeforces 最高评级"></a>
   <a href="https://wakatime.com/@SakuraLoveForever"><img src="https://wakatime.com/badge/user/75a2691f-9e39-4751-bdfd-765494478dbe.svg" alt="WakaTime 累计编程时间"></a>
   <img src="https://komarev.com/ghpvc/?username=SakuraLoveForever&label=Profile%20Views&color=orange&style=flat" alt="GitHub 主页访问量">
 </p>
 
-## 四月记忆
-
-<details>
-<summary>东京的三天 · 展开旅行手记</summary>
-
-“04.24，和Sakura去东京天空树，世界上最暖和的地方在天空树的顶上。”
-
-“04.25，和Sakura去迪士尼，鬼屋很可怕，但是有Sakura在，所以不可怕。”
-
-“04.26，和Sakura去明治神宫，有人在那里举办婚礼。”
-
-“Sakura最好了。”
-
-</details>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/refs/heads/output/github-contribution-grid-snake-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/refs/heads/output/github-contribution-grid-snake.svg">
+    <img alt="github-snake" src="https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/refs/heads/output/github-contribution-grid-snake-dark.svg">
+  </picture>
+</div>
 
 ## AI 使用记录
 
@@ -98,36 +90,22 @@
 
 [![GitHub 3D 贡献图：夜间彩色视图](profile-3d-contrib/profile-night-rainbow.svg)](profile-3d-contrib/profile-night-rainbow.svg)
 
-<details>
-<summary>活动日历、语言、Star 与关注者 · GitHub Metrics</summary>
+<p align="center">
+  <a href="https://github.com/lowlighter/metrics"><img src="metrics.plugin.calendar.full.svg" alt="GitHub 活动日历，来自 lowlighter/metrics"></a>
+  <img src="metrics.languages.svg" alt="编程语言统计">
+  <img src="metrics.plugin.stars.svg" alt="最近 Star 的仓库">
+  <img src="metrics.plugin.isocalendar.svg" alt="GitHub 等距贡献日历">
+  <img src="metrics.plugin.people.followers.svg" alt="GitHub 关注者">
+</p>
 
-[![GitHub 活动日历，来自 lowlighter/metrics](metrics.plugin.calendar.full.svg)](https://github.com/lowlighter/metrics)
+<p align="center">
+  <a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api?username=SakuraLoveForever&theme=tokyonight&hide_border=true&card_width=495" alt="GitHub 综合统计" width="48%" align="middle"></a>&nbsp;
+  <a href="https://git.io/streak-stats"><img src="https://github-readme-streak-stats.herokuapp.com?user=SakuraLoveForever&theme=tokyonight&hide_border=true&short_numbers=true" alt="GitHub 连续贡献统计" width="48%" align="middle"></a>
+</p>
 
-![编程语言统计](metrics.languages.svg)
-
-![最近 Star 的仓库](metrics.plugin.stars.svg)
-
-![GitHub 等距贡献日历](metrics.plugin.isocalendar.svg)
-
-![GitHub 关注者](metrics.plugin.people.followers.svg)
-
-</details>
-
-<details>
-<summary>GitHub 统计卡片 · 第三方服务</summary>
-
-<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api?username=SakuraLoveForever&theme=tokyonight&hide_border=true" alt="GitHub 综合统计"></a>
-
-<a href="https://git.io/streak-stats"><img src="https://github-readme-streak-stats.herokuapp.com?user=SakuraLoveForever&theme=tokyonight&hide_border=true&short_numbers=true" alt="GitHub 连续贡献统计"></a>
-
-<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=SakuraLoveForever&layout=pie&theme=tokyonight&hide_border=true" alt="GitHub 常用语言"></a>
-
-<a href="https://stats-cards-hk5o.vercel.app/api/github?username=SakuraLoveForever&theme=tokyonight"><img src="https://stats-cards-hk5o.vercel.app/api/github?username=SakuraLoveForever&theme=tokyonight" alt="GitHub 统计卡片"></a>
-
-</details>
-
-<details>
-<summary>WakaTime 编程周报 · 自动更新</summary>
+<p align="center">
+  <a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=SakuraLoveForever&layout=compact&langs_count=6&card_width=315&theme=tokyonight&hide_border=true" alt="GitHub 常用语言" width="48%" align="middle"></a><a href="https://stats-cards-hk5o.vercel.app/api/github?username=SakuraLoveForever&theme=tokyonight"><img src="https://stats-cards-hk5o.vercel.app/api/github?username=SakuraLoveForever&theme=tokyonight" alt="GitHub 统计卡片" width="50%" align="middle"></a>
+</p>
 
 <!--START_SECTION:waka-->
 **🐱 My GitHub Data** 
@@ -206,21 +184,6 @@ TeX                      1 repo              ⬛⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜�
 
  Last Updated on 11/12/2026 09:20:14 UTC
 <!--END_SECTION:waka-->
-
-</details>
-
-<details>
-<summary>贡献蛇 · 动画</summary>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/refs/heads/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/refs/heads/output/github-contribution-grid-snake.svg">
-    <img alt="github-snake" src="https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/refs/heads/output/github-contribution-grid-snake-dark.svg">
-  </picture>
-</div>
-
-</details>
 
 ---
 

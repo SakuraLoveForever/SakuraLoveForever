@@ -101,6 +101,10 @@ class ProfileReadmeTests(unittest.TestCase):
             if link.startswith("#"):
                 with self.subTest(link=link):
                     self.assertIn(link[1:], anchors)
+        self.assertEqual([link for link in self.html.links if link.startswith("#")],
+                         ["#ai-使用记录", "#github-日常"])
+        self.assertNotIn("## 四月记忆", self.readme)
+        self.assertNotIn("东京的三天", self.readme)
 
     def test_original_typing_is_first_visible_content_once_and_not_collapsed(self):
         self.assertRegex(self.readme, r'^<!-- 顶部打字动画 - 全宽居中 -->\n'
@@ -135,38 +139,152 @@ class ProfileReadmeTests(unittest.TestCase):
             self.assertFalse(any(attr.lower().startswith("on") or attr.endswith("href")
                                  for attr in node.attrib))
 
-    def test_contribution_snake_remains_in_closed_details(self):
+    def test_contribution_snake_is_directly_after_badges_before_ai(self):
         snakes = []
         for attrs, stack in self.html.images:
             src = attrs.get("src", "")
             if "github-contribution-grid-snake" in src:
                 snakes.append(src)
-                containers = [attrs for tag, attrs in stack if tag == "details"]
-                self.assertTrue(containers)
-                self.assertTrue(all("open" not in attrs for attrs in containers))
+                self.assertNotIn("details", [tag for tag, _ in stack])
+                self.assertEqual([tag for tag, _ in stack], ["div", "picture"])
+                self.assertEqual(stack[0][1].get("align"), "center")
         self.assertEqual(len(snakes), 1)
-        self.assertIn("<summary>贡献蛇 · 动画</summary>", self.readme)
+        base = "https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/refs/heads/output/"
+        self.assertEqual(snakes[0], base + "github-contribution-grid-snake-dark.svg")
+        self.assertEqual([source for source, _ in self.html.sources[1:]], [
+            {"media": "(prefers-color-scheme: dark)",
+             "srcset": base + "github-contribution-grid-snake-dark.svg"},
+            {"media": "(prefers-color-scheme: light)",
+             "srcset": base + "github-contribution-grid-snake.svg"},
+        ])
+        last_badge_src = ("https://komarev.com/ghpvc/?username=SakuraLoveForever&"
+                          "label=Profile%20Views&color=orange&style=flat")
+        badge_paragraph = next(match for match in
+                               re.finditer(r"<p\b[^>]*>.*?</p>", self.readme, re.S)
+                               if last_badge_src in match.group())
+        snake_start = self.readme.rfind("<div", 0, self.readme.index(snakes[0]))
+        self.assertEqual(self.readme[badge_paragraph.end():snake_start].strip(), "")
+        self.assertLess(self.readme.index(snakes[0]), self.readme.index("## AI 使用记录"))
+        snake_end = self.readme.index("</div>", self.readme.index(snakes[0])) + len("</div>")
+        self.assertEqual(self.readme[snake_end:self.readme.index("## AI 使用记录")].strip(), "")
+
+    def test_github_small_images_are_centered_in_their_original_order(self):
+        expected = [
+            "metrics.plugin.calendar.full.svg", "metrics.languages.svg", "metrics.plugin.stars.svg",
+            "metrics.plugin.isocalendar.svg", "metrics.plugin.people.followers.svg",
+            "https://github-stats-extended.vercel.app/api?username=SakuraLoveForever&theme=tokyonight&hide_border=true&card_width=495",
+            "https://github-readme-streak-stats.herokuapp.com?user=SakuraLoveForever&theme=tokyonight&hide_border=true&short_numbers=true",
+            "https://github-stats-extended.vercel.app/api/top-langs/?username=SakuraLoveForever&layout=compact&langs_count=6&card_width=315&theme=tokyonight&hide_border=true",
+            "https://stats-cards-hk5o.vercel.app/api/github?username=SakuraLoveForever&theme=tokyonight",
+        ]
+        small_images = [(attrs, stack) for attrs, stack in self.html.images
+                        if attrs.get("src") in expected]
+        self.assertEqual([attrs["src"] for attrs, _ in small_images], expected)
+        for attrs, stack in small_images:
+            with self.subTest(src=attrs["src"]):
+                self.assertIn(("p", {"align": "center"}), stack)
+                self.assertNotIn("details", [tag for tag, _ in stack])
+                if attrs["src"].startswith("metrics."):
+                    self.assertNotIn("width", attrs)
+
+    def test_third_party_cards_keep_two_visual_width_pairs_and_six_language_compact(self):
+        expected_rows = [["GitHub 综合统计", "GitHub 连续贡献统计"],
+                         ["GitHub 常用语言", "GitHub 统计卡片"]]
+        expected_links = ["https://github.com/stats-organization/github-stats-extended",
+                          "https://git.io/streak-stats",
+                          "https://github.com/stats-organization/github-stats-extended",
+                          "https://stats-cards-hk5o.vercel.app/api/github?username=SakuraLoveForever&theme=tokyonight"]
+        labels = {label for row in expected_rows for label in row}
+        rows = []
+        for match in re.finditer(r"<p\b[^>]*>.*?</p>", self.readme, re.S):
+            paragraph = ProfileHTML()
+            paragraph.feed(match.group())
+            if any(attrs.get("alt") in labels for attrs, _ in paragraph.images):
+                rows.append((match, paragraph.images))
+        self.assertEqual([[attrs.get("alt") for attrs, _ in images]
+                          for _, images in rows], expected_rows)
+        self.assertEqual(self.readme[rows[0][0].end():rows[1][0].start()].strip(), "")
+        top_gap = re.search(r"</a>(.*?)<a\b", rows[0][0].group(), re.S).group(1)
+        self.assertEqual(top_gap.strip(), "&nbsp;")
+        self.assertRegex(top_gap, r"&nbsp;\s+")
+        bottom_gap = re.search(r"</a>(.*?)<a\b", rows[1][0].group(), re.S).group(1)
+        self.assertEqual(bottom_gap, "")
+        cards = [item for _, images in rows for item in images]
+        for (attrs, stack), href, width in zip(cards, expected_links, ["48%", "48%", "48%", "50%"]):
+            with self.subTest(card=attrs["alt"]):
+                self.assertEqual(attrs.get("width"), width)
+                self.assertEqual(attrs.get("align"), "middle")
+                self.assertNotIn("height", attrs)
+                self.assertNotIn("style", attrs)
+                self.assertEqual(stack, [("p", {"align": "center"}), ("a", {"href": href})])
+                self.assertEqual(parse_qs(urlsplit(attrs["src"]).query)["theme"], ["tokyonight"])
+        stats = parse_qs(urlsplit(cards[0][0]["src"]).query)
+        self.assertEqual(stats["card_width"], ["495"])
+        languages = parse_qs(urlsplit(cards[2][0]["src"]).query)
+        self.assertEqual(languages["layout"], ["compact"])
+        self.assertEqual(languages["langs_count"], ["6"])
+        self.assertEqual(languages["card_width"], ["315"])
+
+    def test_social_badges_keep_original_sources_links_and_natural_wrapping(self):
+        expected = [
+            ("https://space.bilibili.com/481036572",
+             "https://img.shields.io/badge/Bilibili-B%E7%AB%99-00A1D6?logo=bilibili&logoColor=white"),
+            ("https://www.xiaohongshu.com/user/profile/5e72db210000000001000d66",
+             "https://img.shields.io/badge/小红书-FF0000?logo=rednote&logoColor=white"),
+            ("https://www.luogu.com.cn/user/233253",
+             "https://img.shields.io/badge/Luogu-%E6%B4%9B%E8%B0%B7-26A641?logo=luogu&logoColor=white"),
+        ]
+        for href, src in expected:
+            matches = [(attrs, stack) for attrs, stack in self.html.images if attrs.get("src") == src]
+            self.assertEqual(len(matches), 1)
+            attrs, stack = matches[0]
+            self.assertTrue(attrs.get("alt"))
+            self.assertEqual(stack, [("p", {"align": "center"}), ("a", {"href": href})])
+        paragraph = re.search(r'<p align="center">\n  <a href="https://space.bilibili.com/481036572">'
+                              r'.*?</p>', self.readme, re.S).group()
+        self.assertEqual(paragraph.count("<img "), 6)
+        self.assertNotIn("<br", paragraph)
+        self.assertNotIn("&nbsp;", paragraph)
+        self.assertEqual(re.sub(r"<[^>]+>", "", paragraph).strip(), "")
+
+    def test_only_original_three_ai_groups_remain_collapsed(self):
+        summaries = re.findall(r"<summary>(.*?)</summary>", self.readme)
+        self.assertEqual(summaries, ["每周趋势与累计总量 · Codex 账号",
+                                     "其他工具与数据徽章 · Codex / DeepSeek / OpenAI API",
+                                     "Tokscale 原生可视化 · 本机日志"])
+        before_ai, rest = self.readme.split("## AI 使用记录", 1)
+        ai, github = rest.split("## GitHub 日常", 1)
+        self.assertNotIn("<details", before_ai)
+        self.assertEqual(ai.count("<details>"), 3)
+        self.assertNotIn("<details", github)
+        self.assertNotIn("<summary", github)
+        for removed_label in ["活动日历、语言、Star 与关注者 · GitHub Metrics",
+                              "GitHub 统计卡片 · 第三方服务", "WakaTime 编程周报 · 自动更新",
+                              "贡献蛇 · 动画"]:
+            self.assertNotIn(removed_label, self.readme)
 
     def test_waka_bot_can_replace_its_unique_section_without_breaking_containers(self):
         self.assertEqual(self.readme.count("<!--START_SECTION:waka-->"), 1)
         self.assertEqual(self.readme.count("<!--END_SECTION:waka-->"), 1)
         match = WAKA.search(self.readme)
         self.assertIsNotNone(match)
-        self.assertIn("WakaTime 编程周报", self.readme[:match.start()])
+        before_waka = ProfileHTML()
+        before_waka.feed(self.readme[:match.start()])
+        self.assertEqual(before_waka.stack, [])
+        self.assertIn("## GitHub 日常", self.readme[:match.start()])
+        self.assertNotIn("<details", self.readme[self.readme.index("## GitHub 日常"):])
         replaced = WAKA.sub("<!--START_SECTION:waka-->\nUpdated stats\n<!--END_SECTION:waka-->",
                             self.readme)
         parsed = ProfileHTML()
         parsed.feed(replaced)
         self.assertEqual(parsed.errors, [])
         self.assertEqual(parsed.stack, [])
-        self.assertIn("<summary>贡献蛇 · 动画</summary>", replaced)
+        self.assertIn("github-contribution-grid-snake-dark.svg", replaced)
         self.assertIn("[架构与统计说明](docs/profile-statistics.md)", replaced)
 
-    def test_personal_memories_and_existing_sources_are_retained(self):
-        for memory in ["04.24，和Sakura去东京天空树，世界上最暖和的地方在天空树的顶上。",
-                       "04.25，和Sakura去迪士尼，鬼屋很可怕，但是有Sakura在，所以不可怕。",
-                       "04.26，和Sakura去明治神宫，有人在那里举办婚礼。", "Sakura最好了。"]:
-            self.assertIn(memory, self.readme)
+    def test_existing_sources_are_retained_without_a_duplicate_diary(self):
+        self.assertNotIn("<summary>东京", self.readme)
+        self.assertNotIn(ORIGINAL_LINES[0], self.readme)
         for source in ["space.bilibili.com/481036572", "xiaohongshu.com/user/profile/5e72db210000000001000d66",
                        "codeforces.com/profile/Sakura_Love", "luogu.com.cn/user/233253",
                        "wakatime.com/@SakuraLoveForever", "komarev.com/ghpvc/",
@@ -176,9 +294,13 @@ class ProfileReadmeTests(unittest.TestCase):
                        "assets/ai-usage.png", "profile-3d-contrib/profile-night-rainbow.svg",
                        "metrics.languages.svg", "metrics.plugin.stars.svg", "metrics.plugin.isocalendar.svg",
                        "metrics.plugin.people.followers.svg", "github-stats-extended.vercel.app/api?",
+                       "github-stats-extended.vercel.app/api/top-langs/?",
                        "github-readme-streak-stats.herokuapp.com", "stats-cards-hk5o.vercel.app/api/github"]:
             with self.subTest(source=source):
                 self.assertIn(source, self.readme)
+        images = [attrs["src"] for attrs, _ in self.html.images]
+        images += re.findall(r"!\[[^\]]*\]\(([^)]+)\)", self.readme)
+        self.assertEqual(len(images), len(set(images)))
 
     def test_original_cover_is_accessible_self_contained_and_static(self):
         svg = ElementTree.parse(ROOT / "assets/sakura-cover.svg").getroot()
