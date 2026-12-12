@@ -88,7 +88,6 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertIn("账号活动", self.readme)
         self.assertIn("口径不同，不相加", self.readme)
         self.assertIn("不代表实际账单起止日", self.readme)
-        self.assertIn("未同步", self.readme)
         self.assertRegex(self.readme,
                          r"\[!\[[^\]]+\]\(assets/codex-activity-daily\.svg\)\]"
                          r"\(https://raw\.githubusercontent\.com/"
@@ -281,17 +280,12 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertNotIn("&nbsp;", paragraph)
         self.assertEqual(re.sub(r"<[^>]+>", "", paragraph).strip(), "")
 
-    def test_only_original_three_ai_groups_remain_collapsed(self):
-        summaries = re.findall(r"<summary>(.*?)</summary>", self.readme)
-        self.assertEqual(summaries, ["每周趋势与累计总量 · Codex 账号",
-                                     "其他工具与数据徽章 · Codex / DeepSeek / OpenAI API",
-                                     "Tokscale 原生可视化 · 本机日志"])
-        intro, rest = self.readme.split("## GitHub 日常", 1)
-        github, ai = rest.split("## AI 使用记录", 1)
-        self.assertNotIn("<details", intro)
-        self.assertEqual(ai.count("<details>"), 3)
-        self.assertNotIn("<details", github)
-        self.assertNotIn("<summary", github)
+    def test_profile_omits_collapsed_groups_and_extra_ai_assets(self):
+        self.assertNotIn("<details", self.readme)
+        self.assertNotIn("<summary", self.readme)
+        for source in ("assets/codex-activity-weekly.svg", "assets/codex-activity-cumulative.svg",
+                       "data%2Fbadges%2F", "assets/ai-usage.png"):
+            self.assertNotIn(source, self.readme)
         for removed_label in ["活动日历、语言、Star 与关注者 · GitHub Metrics",
                               "GitHub 统计卡片 · 第三方服务", "WakaTime 编程周报 · 自动更新",
                               "贡献蛇 · 动画"]:
@@ -322,10 +316,8 @@ class ProfileReadmeTests(unittest.TestCase):
         for source in ["space.bilibili.com/481036572", "xiaohongshu.com/user/profile/5e72db210000000001000d66",
                        "codeforces.com/profile/Sakura_Love", "luogu.com.cn/user/233253",
                        "wakatime.com/@SakuraLoveForever", "komarev.com/ghpvc/",
-                       "codex-tokens.json", "codex-time.json", "dsh-tokens.json", "dsh-time.json",
-                       "aliyun-tokens.json", "openai-tokens.json", "https://platform.openai.com/usage",
-                       "assets/codex-activity-weekly.svg", "assets/codex-activity-cumulative.svg",
-                       "assets/ai-usage.png", "profile-3d-contrib/profile-night-rainbow.svg",
+                       "assets/codex-overview.svg", "assets/codex-plan-timeline.svg",
+                       "assets/codex-activity-daily.svg", "profile-3d-contrib/profile-night-rainbow.svg",
                        "metrics.languages.svg", "metrics.plugin.stars.svg",
                        "metrics.plugin.people.followers.svg", "github-stats-extended.vercel.app/api?",
                        "github-stats-extended.vercel.app/api/top-langs/?",

@@ -146,42 +146,6 @@ TeX                      1 repo              ⬛⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜�
 
 点击图表打开 SVG 原图，悬停查看每日用量。
 
-<details>
-<summary>每周趋势与累计总量 · Codex 账号</summary>
-
-[![Codex 账号每周 Token 活动](assets/codex-activity-weekly.svg)](https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/main/assets/codex-activity-weekly.svg)
-
-[![Codex 账号累计 Token 活动](assets/codex-activity-cumulative.svg)](https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/main/assets/codex-activity-cumulative.svg)
-
-</details>
-
-<details>
-<summary>其他工具与数据徽章 · Codex / DeepSeek / OpenAI API</summary>
-
-不同服务、不同统计窗口独立展示。OpenAI API 徽章仅涵盖一个项目最近 30 个完整 UTC 日；「未同步」表示尚未成功采集，不表示用量为零。
-
-<p align="center">
-  <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FSakuraLoveForever%2FSakuraLoveForever%2Fmain%2Fdata%2Fbadges%2Fcodex-tokens.json&cacheSeconds=300" alt="Codex tokens">&nbsp;
-  <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FSakuraLoveForever%2FSakuraLoveForever%2Fmain%2Fdata%2Fbadges%2Fcodex-time.json&cacheSeconds=300" alt="Codex active session time">&nbsp;
-  <br>
-  <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FSakuraLoveForever%2FSakuraLoveForever%2Fmain%2Fdata%2Fbadges%2Fdsh-tokens.json&cacheSeconds=300" alt="DeepSeek Harness tokens">&nbsp;
-  <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FSakuraLoveForever%2FSakuraLoveForever%2Fmain%2Fdata%2Fbadges%2Fdsh-time.json&cacheSeconds=300" alt="DeepSeek Harness active session time">&nbsp;
-  <br>
-  <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FSakuraLoveForever%2FSakuraLoveForever%2Fmain%2Fdata%2Fbadges%2Faliyun-tokens.json&cacheSeconds=300" alt="DeepSeek (Bailian) tokens">&nbsp;
-  <a href="https://platform.openai.com/usage"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FSakuraLoveForever%2FSakuraLoveForever%2Fmain%2Fdata%2Fbadges%2Fopenai-tokens.json&cacheSeconds=300" alt="OpenAI API 项目 Token · 最近 30 天"></a>
-</p>
-
-[采集来源与统计口径](docs/profile-statistics.md)
-
-</details>
-
-<details>
-<summary>Tokscale 原生可视化 · 本机日志</summary>
-
-[![Tokscale 原生 Wrapped：Codex 与 DeepSeek Harness Token 使用量](assets/ai-usage.png)](assets/ai-usage.png)
-
-</details>
-
 ---
 
 [架构与统计说明](docs/profile-statistics.md) · [设计系统](design-system/sakuraloveforever/MASTER.md)
