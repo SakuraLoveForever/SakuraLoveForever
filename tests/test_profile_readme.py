@@ -168,7 +168,7 @@ class ProfileReadmeTests(unittest.TestCase):
         snake_end = self.readme.index("</div>", self.readme.index(snakes[0])) + len("</div>")
         self.assertEqual(self.readme[snake_end:self.readme.index("## GitHub 日常")].strip(), "")
 
-    def test_github_small_images_are_centered_with_followers_before_waka(self):
+    def test_github_small_images_are_centered_with_followers_at_bottom(self):
         expected = [
             "metrics.plugin.calendar.full.svg", "metrics.languages.svg", "metrics.plugin.stars.svg",
             "metrics.plugin.isocalendar.svg",
@@ -181,7 +181,7 @@ class ProfileReadmeTests(unittest.TestCase):
         small_images = [(attrs, stack) for attrs, stack in self.html.images
                         if attrs.get("src") in expected]
         self.assertEqual([attrs["src"] for attrs, _ in small_images], expected)
-        self.assertRegex(self.readme, r'metrics\.plugin\.people\.followers\.svg"[^>]*>\s*</p>\s*<!--START_SECTION:waka-->')
+        self.assertRegex(self.readme, r'metrics\.plugin\.people\.followers\.svg"[^>]*>\s*</p>\s*\Z')
         for attrs, stack in small_images:
             with self.subTest(src=attrs["src"]):
                 self.assertIn(("p", {"align": "center"}), stack)

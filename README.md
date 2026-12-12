@@ -53,10 +53,6 @@
   <a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=SakuraLoveForever&layout=compact&langs_count=6&card_width=315&theme=tokyonight&hide_border=true" alt="GitHub 常用语言" width="48%" align="middle"></a><a href="https://stats-cards-hk5o.vercel.app/api/github?username=SakuraLoveForever&theme=tokyonight"><img src="https://stats-cards-hk5o.vercel.app/api/github?username=SakuraLoveForever&theme=tokyonight" alt="GitHub 统计卡片" width="50%" align="middle"></a>
 </p>
 
-<p align="center">
-  <img src="metrics.plugin.people.followers.svg" alt="GitHub 关注者">
-</p>
-
 <!--START_SECTION:waka-->
 **🐱 My GitHub Data** 
 
@@ -190,3 +186,7 @@ TeX                      1 repo              ⬛⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜�
 ---
 
 [架构与统计说明](docs/profile-statistics.md) · [设计系统](design-system/sakuraloveforever/MASTER.md)
+
+<p align="center">
+  <img src="metrics.plugin.people.followers.svg" alt="GitHub 关注者">
+</p>
