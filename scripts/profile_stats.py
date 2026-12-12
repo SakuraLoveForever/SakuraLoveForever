@@ -6,11 +6,13 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime
 from pathlib import Path
 
+from profile_io import SHANGHAI, atomic_write, duration, number
+from profile_render import overview
+
 VERSION = "4.20.0"
-SHANGHAI = timezone(timedelta(hours=8))
 TOOLS = {"codex": ("Codex", "#7aa2f7"), "dsh": ("DeepSeek Harness", "#bb9af7")}
 # DSH generations routed through Alibaba Bailian; collected from the same local logs by
 # scripts/collect-aliyun-usage.js, not by Tokscale (it reports no token counts for them).
@@ -18,12 +20,6 @@ ALIYUN = ("aliyun-bailian", "DeepSeek (Bailian)", "#ff9e64")
 FIELDS = {"input": "input", "output": "output", "cache_read": "cacheRead",
           "cache_write": "cacheWrite", "reasoning": "reasoning"}
 LABELS = {"tokens": "Tokens", "time": "使用时长"}
-
-
-def number(value):
-    if type(value) is not int or value < 0:
-        raise ValueError("Expected a non-negative integer statistic")
-    return value
 
 
 def normalize(graph, client):
@@ -107,21 +103,6 @@ def compare_days(client, earlier, later):
     return len(old)
 
 
-def atomic_write(path, contents):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    try:
-        temporary.write_text(contents, encoding="utf-8", newline="\n")
-        temporary.replace(path)
-    finally:
-        temporary.unlink(missing_ok=True)
-
-
-def duration(milliseconds):
-    minutes = milliseconds // 60000
-    return f"{minutes // 60}h {minutes % 60:02d}m"
-
-
 def badge_values(tool):
     counts = {key: sum(row[key] for row in tool["daily"]) for key in FIELDS}
     values = {
@@ -158,6 +139,13 @@ def render_badges(root, data, clients=None):
         "schemaVersion": 1, "label": "AI usage updated", "message": data["updated_at"],
         "color": "7aa2f7",
     }, indent=2) + "\n")
+
+
+def render_snapshot(root, data, clients=None):
+    # Render before writing: malformed saved data must not replace a good card.
+    image = overview(data)
+    render_badges(root, data, clients)
+    atomic_write(root / "assets/codex-overview.svg", image)
 
 
 def collect_dsh(args, temporary):
@@ -285,7 +273,7 @@ def build_snapshot(args):
             staged = destination.with_suffix(".png.tmp")
             shutil.copyfile(image, staged)
             staged.replace(destination)
-        render_badges(args.root, data, clients=("codex",) if args.codex_only else None)
+        render_snapshot(args.root, data, clients=("codex",) if args.codex_only else None)
         atomic_write(previous, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     for client, tool in tools.items():
         days = tool["daily"]
@@ -306,16 +294,16 @@ def main():
     local.add_argument("--home", type=Path, help="Alternate home directory containing .codex/.dsh")
     local.add_argument("--import-home", action="append", type=Path,
                        help="Extra user home whose DSH logs hold more usage")
-    local.add_argument("--import-dir", type=Path, help="Offline codex.json/dsh.json exports; update badges only")
+    local.add_argument("--import-dir", type=Path, help="Offline codex.json/dsh.json exports; update aggregate views without Wrapped")
     local.add_argument("--allow-decrease", action="store_true", help="Accept a reviewed historical correction")
     local.add_argument("--codex-only", action="store_true", help="Update Codex from its logs and retain other tools' saved statistics")
-    commands.add_parser("render", help="Refresh Shields endpoint JSON from existing aggregate data")
+    commands.add_parser("render", help="Refresh badges and the Codex overview from the saved aggregate, offline")
     args = parser.parse_args()
     if args.command == "collect":
         collect(args)
     else:
         data = json.loads((args.root / "data/ai-usage.json").read_text(encoding="utf-8"))
-        render_badges(args.root, data)
+        render_snapshot(args.root, data)
 
 
 if __name__ == "__main__":

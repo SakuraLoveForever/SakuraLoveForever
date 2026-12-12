@@ -6,7 +6,36 @@
 - [Shields.io](https://shields.io/badges/endpoint-badge)：读取 data/badges/*.json，采用现成徽章样式展示各工具累计 token 和会话活跃时长。额外的输入、输出、缓存分项端点也已生成，可直接引用。
 - [lowlighter/metrics](https://github.com/lowlighter/metrics)：失效的外部 Activity Graph 模块改用仓库已有贡献日历 metrics.plugin.calendar.full.svg，继续由已有 metrics.yml 工作流更新，未另写活动图渲染器。
 
-scripts/profile_stats.py 只调用现成 CLI、检查输出和历史是否下降、保留汇总，以及生成标准 Shields endpoint JSON。没有自制 token 解析、会话计时或 SVG 绘图算法。
+Token 解析、会话计时继续复用固定版本 Tokscale 与现有 DSH 采集器，不重新实现。`scripts/profile_stats.py` 负责采集编排、校验和历史下降保护；新增的本机 Codex 总览仅从已公开汇总绘制，不读取私人对话。Tokscale 原生年度图保留原样。
+
+## 架构与离线维护
+
+```text
+本机日志 → Tokscale / 现有 DSH 采集器 → profile_stats.py
+                                         ├─ data/ai-usage.json（既有公开汇总）
+                                         ├─ data/badges/*.json（Shields）
+                                         └─ profile_render.overview → assets/codex-overview.svg
+Codex 账号接口 → codex_activity.py → profile_render.account_activity → 三张账号活动 SVG
+本机套餐事件 → codex_plans.py → 套餐时间线 SVG（本机状态不公开）
+```
+
+- `profile_io.py`：时区、非负整数校验、原子文本写入与时长格式，共用基础能力，不依赖任何采集器。
+- `profile_render.py`：纯数据到 SVG 的视图层。无网络、日志扫描、文件写入或系统时钟依赖；使用设计系统中的静态深色卡面和可访问标题说明。
+- `profile_stats.py`、`codex_activity.py`、`codex_plans.py`：保留现有命令入口，分别负责独立来源的读取、校验和落盘；不把多个来源相加。
+- `sync-profile.ps1`：只发布各采集器明确列出的产物。每小时任务同时发布本机 Codex 徽章、总览与原生年度 PNG；每日任务仍只负责账号活动和套餐时间线。失败隔离、工作区检查和历史保护不变。
+
+`assets/codex-overview.svg` 的大数字是本机 Codex 日志累计 Token 和会话活跃时长；右侧柱图取快照日期向前 **30 个北京时间自然日**，包含快照当日，不等同于 30 个有记录的日期。缺少日期以零绘制，悬停柱查看日期及准确数值。Token 含缓存，与账号接口、DSH、Bailian 及 OpenAI API 徽章口径不同，不合并。空历史如实显示零值；旧快照不会伪装成今天的数据。
+
+只改样式或检查已有本机快照时，无需登录、联网或扫描日志：
+
+```powershell
+python scripts/profile_stats.py render
+python -m unittest discover -s tests -v
+```
+
+`render` 仅重生成保存快照对应的徽章及本机总览，不读取账号或套餐数据。CI 在 Python 3.14 下执行测试与离线重渲染，并检查 `data/badges` 和 `assets/codex-overview.svg` 一致；CI 没有写权限。账号三图仍由每日采集时渲染，未额外公开账号原始快照。运行环境无新增依赖，现有 CLI、GitHub 原生 Markdown 和 Python 标准库继续复用；自绘仅限缺失的本机总览及已有账号图的统一排版。
+
+此目录用于开发。升级不会自动改变独立发布副本、Windows 计划任务或远端；通过审核后再单独部署到发布副本，才会影响线上主页及后续自动生成的样式。
 
 ## 历史覆盖范围
 
@@ -34,7 +63,7 @@ scripts/profile_stats.py 只调用现成 CLI、检查输出和历史是否下降
 
 ## 手动更新
 
-需要 Python 3.12+、Node.js/npm 和 Git。薄适配脚本仅使用 Python 标准库；无需 Bun、数据库、Vercel 或另一个公开统计账号。
+需要 Python 3.14+、Node.js/npm 和 Git（套餐日志扫描使用 Python 3.14 内置 `compression.zstd`）。薄适配脚本仅使用 Python 标准库；无需 Bun、数据库、Vercel 或另一个公开统计账号。
 
 ```powershell
 python scripts/profile_stats.py collect
@@ -42,7 +71,27 @@ python scripts/profile_stats.py collect --codex-only
 python -m unittest discover -s tests -v
 ```
 
-仅更新 Shields 数据：python scripts/profile_stats.py render。迁移用户目录时可用 collect --home C:/old-user-home；其他历史目录可加入上述隔离配置中的 scanner.extraScanPaths.codex 或 scanner.extraScanPaths.dsh，保留原配置并重新运行。直接导入已保存的固定版本导出可用 collect --import-dir <目录>，目录内需要 codex.json、dsh.json；离线模式只更新 JSON/徽章，原生年度 PNG 需要本机日志。
+仅更新 Shields 数据与本机总览：python scripts/profile_stats.py render。迁移用户目录时可用 collect --home C:/old-user-home；其他历史目录可加入上述隔离配置中的 scanner.extraScanPaths.codex 或 scanner.extraScanPaths.dsh，保留原配置并重新运行。直接导入已保存的固定版本导出可用 collect --import-dir <目录>，目录内需要 codex.json、dsh.json；离线模式更新 JSON/徽章/本机总览，原生年度 PNG 需要本机日志。
+
+## OpenAI API 项目 Token 徽章
+
+OpenAI API 徽章单独统计一个项目最近 **30 个完整 UTC 日**的模型生成用量，截止于 UTC 今日 00:00（北京时间 08:00），不含当前 UTC 日。口径为官方 [Usage API](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/completions) 返回的输入加输出 Token，其中输入已经包含缓存读写；Embedding 等其他端点、ChatGPT/Codex 订阅和账单金额不计入。用 [OpenAI Usage](https://platform.openai.com/usage) 核对时，选同一个项目、日期范围和模型生成用量。
+
+需要 [组织 Admin API Key](https://platform.openai.com/settings/organization/admin-keys)（普通项目模型密钥不适用）和 [项目 ID](https://platform.openai.com/settings/organization/projects)。在仓库根目录打开临时 PowerShell 窗口，通过掩码输入配置并手动采集：
+
+```powershell
+$admin = Read-Host 'OpenAI organization Admin API key' -AsSecureString
+$env:OPENAI_ADMIN_KEY = ([pscredential]::new('OpenAI', $admin)).GetNetworkCredential().Password
+$env:OPENAI_PROJECT_ID = Read-Host 'OpenAI project ID (proj_...)'
+try {
+    python scripts/collect_openai_usage.py
+} finally {
+    Remove-Item Env:OPENAI_ADMIN_KEY, Env:OPENAI_PROJECT_ID -ErrorAction SilentlyContinue
+    $admin.Dispose()
+}
+```
+
+脚本只发送用量 GET 请求，不发起模型调用。首次成功之前，徽章显示「未同步」；鉴权、网络、分页或数据校验失败时保留旧结果。成功后更新 `data/openai-usage.json`（时间范围与汇总计数）和 `data/badges/openai-tokens.json`（Shields 徽章）。密钥、项目 ID 和原始 API 响应不写入公开文件。发布主页时只提交汇总产物及必要的代码/文档，不提交密钥；本采集独立于原有同步任务。
 
 ## 持续自动同步
 

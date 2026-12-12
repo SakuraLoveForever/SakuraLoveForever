@@ -9,7 +9,7 @@ from datetime import date, datetime, timedelta
 from html import escape
 from pathlib import Path
 
-from profile_stats import SHANGHAI, atomic_write
+from profile_io import SHANGHAI, atomic_write
 
 
 PLANS = {'plus': ('Plus', '#7AA2F7'), 'prolite': ('Pro 100', '#BB9AF7'),

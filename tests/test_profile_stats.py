@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "profile_stats.py"
+sys.path.insert(0, str(SCRIPT.parent))
 SPEC = importlib.util.spec_from_file_location("profile_stats", SCRIPT)
 PROFILE_STATS = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PROFILE_STATS)
@@ -109,6 +110,10 @@ class ProfileStatsTests(unittest.TestCase):
         self.assertEqual(badge["message"], "325")
         self.assertEqual(badge["label"], "Codex Tokens")
         self.assertFalse((self.root / "assets/ai-usage.svg").exists())
+        overview = (self.root / "assets/codex-overview.svg").read_text(encoding="utf-8")
+        self.assertIn('325', overview)
+        self.assertIn('0h 02m', overview)
+        self.assertNotIn('private-model-name', overview)
 
     def test_dsh_totals_come_from_the_local_scan_and_bailian_is_separate(self):
         result = self.collect()
@@ -136,7 +141,7 @@ class ProfileStatsTests(unittest.TestCase):
         self.assertEqual(self.collect().returncode, 0)
         self.assertTrue((self.root / "data/badges/codex-tokens.json").exists())
         before = [(self.root / p).read_bytes() for p in
-                  ("data/ai-usage.json", "data/badges/codex-tokens.json")]
+                  ("data/ai-usage.json", "data/badges/codex-tokens.json", "assets/codex-overview.svg")]
         graph = json.loads((self.imports / "dsh-usage.json").read_text())
         graph["providers"]["aliyun-bailian"]["tokens"] = 6
         (self.imports / "dsh-usage.json").write_text(json.dumps(graph))
@@ -144,7 +149,7 @@ class ProfileStatsTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("provider total", result.stderr.lower())
         after = [(self.root / p).read_bytes() for p in
-                 ("data/ai-usage.json", "data/badges/codex-tokens.json")]
+                 ("data/ai-usage.json", "data/badges/codex-tokens.json", "assets/codex-overview.svg")]
         self.assertEqual(after, before)
 
     def test_codex_only_advances_without_reading_dsh_exports(self):
@@ -171,6 +176,7 @@ class ProfileStatsTests(unittest.TestCase):
         self.assertEqual(current["tools"]["codex"]["active_ms"], 240000)
         self.assertEqual(json.loads((badges / "codex-tokens.json").read_text())["message"], "425")
         self.assertEqual(json.loads((badges / "codex-time.json").read_text())["message"], "0h 04m")
+        self.assertIn('425', (self.root / "assets/codex-overview.svg").read_text(encoding="utf-8"))
         self.assertEqual(preserved, {name: (badges / name).read_bytes() for name in preserved})
 
     def test_codex_only_first_snapshot_can_render_and_collect_again(self):

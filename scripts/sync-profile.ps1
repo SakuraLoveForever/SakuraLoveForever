@@ -104,7 +104,7 @@ try {
         $commitMessage = 'chore: refresh Codex activity and plan timeline [skip ci]'
     } else {
         Invoke-NativeLogged 'python' @((Join-Path $PSScriptRoot 'profile_stats.py'), 'collect', '--codex-only') 'Collection failed; inspect the local log.'
-        $artifacts = @('data/ai-usage.json', 'data/badges/codex-tokens.json', 'data/badges/codex-time.json', 'data/badges/updated.json', 'assets/ai-usage.png')
+        $artifacts = @('data/ai-usage.json', 'data/badges/codex-tokens.json', 'data/badges/codex-time.json', 'data/badges/updated.json', 'assets/ai-usage.png', 'assets/codex-overview.svg')
         $commitMessage = 'chore: refresh local Codex usage [skip ci]'
     }
     if ($Publish -and $artifacts.Count -gt 0) {

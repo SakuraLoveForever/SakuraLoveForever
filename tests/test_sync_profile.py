@@ -54,7 +54,7 @@ class PublishTests(unittest.TestCase):
                 result = subprocess.run(
                     ['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
                      str(scripts / 'sync-profile.ps1'), '-Publish', '-CodexActivity'],
-                    env=environment, capture_output=True, text=True, timeout=60)
+                    env=environment, capture_output=True, timeout=60)
                 self.assertNotEqual(result.returncode, 0)
                 for index, name in enumerate(names):
                     kind = 'activity' if index < 3 else 'plans'
@@ -89,6 +89,7 @@ class PublishTests(unittest.TestCase):
                     (badges / (name + ".json")).write_text("{}\\n")
                 (root / "assets").mkdir()
                 (root / "assets/ai-usage.png").write_bytes(b"\\x89PNG\\r\\n\\x1a\\n")
+                (root / "assets/codex-overview.svg").write_text("<svg>local Codex overview</svg>")
                 print("Collector progress", file=sys.stderr)
                 """))
             (repo / ".gitignore").write_text("__pycache__/\n*.tmp\n")
@@ -118,6 +119,8 @@ class PublishTests(unittest.TestCase):
             data = json.loads(git("show", "main:data/ai-usage.json", cwd=remote).stdout)
             self.assertEqual(set(data["tools"]), {"codex"})
             self.assertTrue((repo / "assets/ai-usage.png").exists())
+            self.assertEqual(git("show", "main:assets/codex-overview.svg", cwd=remote).stdout.strip(),
+                             "<svg>local Codex overview</svg>")
             # Windows Git sets read-only object bits; clear them for TemporaryDirectory cleanup.
             for path in root.rglob("*"):
                 if path.is_file():

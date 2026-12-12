@@ -4,12 +4,15 @@ on:
   push:
     branches: [main]
     paths:
-      - 'scripts/profile_stats.py'
-      - 'scripts/codex_plans.py'
-      - 'scripts/sync-profile.ps1'
+      - 'scripts/**'
       - '.github/workflows/profile-3d.yml'
       - 'tests/**'
+      - 'README.md'
       - 'data/ai-usage.json'
+      - 'data/badges/**'
+      - 'assets/codex-overview.svg'
+      - 'assets/sakura-*.svg'
+      - 'design-system/**'
       - '.github/workflows/profile-stats.yml'
   pull_request:
     branches: [main]
@@ -32,6 +35,6 @@ jobs:
           python-version: '3.14'
       - name: Verify aggregate processing
         run: python -m unittest discover -s tests -v
-      - name: Verify Shields endpoint data matches the saved snapshot
+      - name: Verify badges and the Codex overview match the saved snapshot
         run: python scripts/profile_stats.py render
-      - run: git diff --exit-code -- data/badges
+      - run: git diff --exit-code -- data/badges assets/codex-overview.svg

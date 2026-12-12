@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="cover-title cover-description">
+  <title id="cover-title">SakuraLoveForever · Sakura最好了。</title>
+  <desc id="cover-description">四月东京的夜樱手记。月色下的东京晴空塔、城市灯火与河面，樱花枝从画面两侧伸入。静态原创插画。</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#161B27"/>
+      <stop offset=".62" stop-color="#1D2335"/>
+      <stop offset="1" stop-color="#32304A"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#202A3D"/>
+      <stop offset="1" stop-color="#161B27"/>
+    </linearGradient>
+    <linearGradient id="moonlight" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#DCC7E5" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#DCC7E5" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="horizon">
+      <stop stop-color="#AE7699" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#AE7699" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="river-fade">
+      <stop stop-color="#000"/>
+      <stop offset=".4" stop-color="#FFF"/>
+    </linearGradient>
+    <mask id="river-mask"><rect x="626" y="330" width="574" height="110" fill="url(#river-fade)"/></mask>
+    <clipPath id="frame"><rect x="1" y="1" width="1198" height="438" rx="24"/></clipPath>
+    <g id="bloom">
+      <g fill="#FFB7D1">
+        <ellipse cy="-5.5" rx="3.4" ry="5.2"/>
+        <ellipse cy="-5.5" rx="3.4" ry="5.2" transform="rotate(72)"/>
+        <ellipse cy="-5.5" rx="3.4" ry="5.2" transform="rotate(144)"/>
+        <ellipse cy="-5.5" rx="3.4" ry="5.2" transform="rotate(216)"/>
+        <ellipse cy="-5.5" rx="3.4" ry="5.2" transform="rotate(288)"/>
+      </g>
+      <circle r="2" fill="#F4D5C3"/>
+    </g>
+    <g id="window" fill="#E0AF68" opacity=".65">
+      <rect width="3" height="6" rx="1"/>
+      <rect x="9" width="3" height="6" rx="1"/>
+      <rect x="18" width="3" height="6" rx="1"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="440" fill="url(#sky)"/>
+    <ellipse cx="984" cy="257" rx="380" ry="130" fill="url(#horizon)"/>
+    <circle cx="1046" cy="91" r="45" fill="#CDBBD8" opacity=".04"/>
+    <circle cx="1046" cy="91" r="28" fill="#EBDCED"/>
+    <circle cx="1038" cy="83" r="3" fill="#D3C2DC" opacity=".6"/>
+    <circle cx="1055" cy="102" r="5" fill="#D3C2DC" opacity=".4"/>
+    <g fill="#BBC5DB">
+      <circle cx="797" cy="92" r="1.5" opacity=".7"/>
+      <circle cx="904" cy="135" r="1" opacity=".5"/>
+      <circle cx="745" cy="175" r="1" opacity=".4"/>
+      <circle cx="1118" cy="157" r="1.4" opacity=".6"/>
+      <circle cx="866" cy="56" r="1" opacity=".4"/>
+    </g>
+    <path d="M687 287H709V253H728V269H746V241H769V266H786V229H813V271H834V249H858V272H878V232H895V264H914V246H938V276H958V258H978V264H1008V240H1030V266H1052V225H1078V269H1095V249H1118V272H1136V234H1165V258H1200V345H687Z" fill="#2E344B"/>
+    <path d="M676 296H697V272H702V295H750M785 229V219H805V229M840 249V238H849V249M880 232V216H883V232M1057 225V218H1072V225M1145 234V220H1158V234" fill="none" stroke="#3B3D56" stroke-width="2"/>
+    <path d="M646 320H678V286H707V303H725V275H753V317H778V288H807V319H839V282H862V302H888V276H923V321H953V287H980V309H1009V283H1038V319H1064V289H1092V309H1110V278H1143V304H1171V286H1200V369H646Z" fill="#222A3C"/>
+    <g>
+      <path d="M968 111L956 278H980Z" fill="#B5BBD8" opacity=".75"/>
+      <path d="M968 112V73" stroke="#D4D5E7" stroke-width="2"/>
+      <path d="M968 103V93" stroke="#FFB7D1" stroke-width="3"/>
+      <path d="M962 176H974M961 188H975M960 200H976M960 214H976M959 228H977M958 244H978M957 260H979" stroke="#4A5070" stroke-width="2"/>
+      <path d="M952 174L956 188H980L984 174Z" fill="#DDD0E8"/>
+      <path d="M952 174H984" stroke="#FFB7D1" stroke-width="3"/>
+      <path d="M954 180H982" stroke="#7AA2F7" stroke-width="2"/>
+      <path d="M946 240L951 253H985L990 240Z" fill="#B4B4D3"/>
+      <path d="M946 240H990" stroke="#F4C0D4" stroke-width="3"/>
+      <path d="M948 246H988" stroke="#7AA2F7" stroke-width="2"/>
+      <path d="M956 278L945 337H991L980 278Z" fill="#838CAB"/>
+      <path d="M956 279L981 337M980 279L954 337M951 307H985" stroke="#3B445E" stroke-width="2"/>
+    </g>
+    <g>
+      <use href="#window" x="688" y="296"/>
+      <use href="#window" x="734" y="286" opacity=".55"/>
+      <use href="#window" x="734" y="300"/>
+      <use href="#window" x="785" y="299" opacity=".6"/>
+      <use href="#window" x="842" y="294"/>
+      <use href="#window" x="892" y="288"/>
+      <use href="#window" x="892" y="302" opacity=".5"/>
+      <use href="#window" x="1014" y="294"/>
+      <use href="#window" x="1070" y="300" opacity=".6"/>
+      <use href="#window" x="1118" y="289"/>
+      <use href="#window" x="1178" y="301"/>
+      <use href="#window" x="791" y="242" opacity=".35"/>
+      <use href="#window" x="841" y="261" opacity=".4"/>
+      <use href="#window" x="1057" y="238" opacity=".35"/>
+      <use href="#window" x="1142" y="246" opacity=".4"/>
+      <use href="#window" x="1118" y="303" opacity=".5"/>
+    </g>
+    <path d="M626 348C795 335 1021 334 1200 343V440H626Z" fill="url(#water)" mask="url(#river-mask)"/>
+    <path d="M1034 346L1078 346L1129 440H998Z" fill="url(#moonlight)"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M675 353C814 326 1057 326 1200 347" stroke="#8C7895" stroke-width="3"/>
+      <path d="M675 359C814 332 1057 332 1200 353" stroke="#1B2030" stroke-width="7"/>
+      <path d="M716 349V358M766 343V351M816 339V347M866 337V345M916 336V344M966 336V344M1016 337V345M1066 339V347M1116 343V351M1166 348V356" stroke="#BD9DAE" stroke-width="1.2"/>
+      <path d="M739 379H806M860 367H896M1029 371H1073M1009 389H1101M1070 409H1129M882 410H935M781 402H824M1165 379H1199" stroke="#53607A" stroke-width="1.5" opacity=".55"/>
+      <path d="M952 369H985M961 382H977M1028 401H1061M907 381H920" stroke="#B69B91" stroke-width="2" opacity=".45"/>
+      <path d="M846 362H857M837 372H867M853 383H863M1106 365H1133M1114 377H1125M1147 392H1166M717 374H730M725 391H744" stroke="#E0AF68" stroke-width="1.4" opacity=".35"/>
+      <path d="M957 358H980M949 397H986M961 415H978M945 430H993" stroke="#C6B5D7" stroke-width="1.3" opacity=".28"/>
+    </g>
+    <g font-family="Segoe UI, sans-serif">
+      <text x="64" y="77" fill="#B1BCD1" font-size="16" letter-spacing="4">04 / TOKYO</text>
+      <path d="M64 101H102" stroke="#FFB7D1" stroke-width="2"/>
+      <text x="60" y="179" fill="#E8EDF8" font-size="70" font-weight="600" letter-spacing="-2.6">SakuraLoveForever</text>
+      <text x="64" y="242" fill="#FFB7D1" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="34">Sakura最好了。</text>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path d="M1212 15C1166 44 1100 53 1030 34C1004 27 975 26 944 29" stroke="#645366" stroke-width="8"/>
+      <path d="M1129 47C1117 67 1095 76 1076 79M1092 46C1068 17 1043 7 1024 4M1053 40C1045 58 1029 67 1008 69M1011 29C990 13 971 9 952 11" stroke="#645366" stroke-width="3"/>
+      <path d="M-8 404C33 385 68 361 101 335C120 321 147 315 173 317" stroke="#574454" stroke-width="7"/>
+      <path d="M55 367C62 341 58 320 47 305M87 345C113 351 138 348 158 340M117 325C121 305 132 292 150 283M142 317C159 302 180 299 198 304" stroke="#574454" stroke-width="3"/>
+    </g>
+    <g>
+      <use href="#bloom" transform="translate(1179 34) rotate(16) scale(1.2)"/>
+      <use href="#bloom" transform="translate(1154 46) rotate(-11)"/>
+      <use href="#bloom" transform="translate(1127 43) rotate(20) scale(1.3)"/>
+      <use href="#bloom" transform="translate(1108 66) rotate(-8)"/>
+      <use href="#bloom" transform="translate(1080 80) rotate(16) scale(.85)"/>
+      <use href="#bloom" transform="translate(1092 45) rotate(-18)"/>
+      <use href="#bloom" transform="translate(1068 22) rotate(15) scale(1.1)"/>
+      <use href="#bloom" transform="translate(1037 34) rotate(18) scale(1.3)"/>
+      <use href="#bloom" transform="translate(1020 64) rotate(-16)"/>
+      <use href="#bloom" transform="translate(1008 29) rotate(21) scale(.9)"/>
+      <use href="#bloom" transform="translate(978 13) rotate(-11)"/>
+      <use href="#bloom" transform="translate(952 28) rotate(21) scale(.7)"/>
+      <use href="#bloom" transform="translate(31 383) rotate(20) scale(1.2)"/>
+      <use href="#bloom" transform="translate(54 365) rotate(-15) scale(1.2)"/>
+      <use href="#bloom" transform="translate(60 337) rotate(25)"/>
+      <use href="#bloom" transform="translate(48 310) rotate(-11) scale(.85)"/>
+      <use href="#bloom" transform="translate(84 350) rotate(-12)"/>
+      <use href="#bloom" transform="translate(108 332) rotate(22) scale(1.25)"/>
+      <use href="#bloom" transform="translate(132 345) rotate(-18)"/>
+      <use href="#bloom" transform="translate(158 339) rotate(17) scale(.8)"/>
+      <use href="#bloom" transform="translate(141 293) rotate(11) scale(.9)"/>
+      <use href="#bloom" transform="translate(164 316) rotate(-23) scale(1.2)"/>
+      <use href="#bloom" transform="translate(194 305) rotate(22) scale(.75)"/>
+    </g>
+    <g fill="#FFB7D1">
+      <ellipse cx="232" cy="365" rx="3" ry="6" transform="rotate(36 232 365)" opacity=".8"/>
+      <ellipse cx="403" cy="392" rx="2.5" ry="5" transform="rotate(-25 403 392)" opacity=".6"/>
+      <ellipse cx="1131" cy="112" rx="2.5" ry="5" transform="rotate(32 1131 112)" opacity=".7"/>
+      <ellipse cx="1029" cy="149" rx="2" ry="4" transform="rotate(-28 1029 149)" opacity=".6"/>
+      <ellipse cx="844" cy="354" rx="2" ry="4" transform="rotate(72 844 354)" opacity=".7"/>
+    </g>
+    <path d="M64 417H1136" stroke="#2A3346"/>
+  </g>
+  <rect x=".5" y=".5" width="1199" height="439" rx="24" fill="none" stroke="#2A3346"/>
+</svg>
