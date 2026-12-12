@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="226" viewBox="0 0 900 226" role="img" aria-labelledby="codex-overview-title codex-overview-description">
 <title id="codex-overview-title">Codex 本机使用记录</title>
-<desc id="codex-overview-description">本机 Codex 日志累计 31,143,170,216 Token，会话活跃时长 946h 42m。北京时间快照 2026-12-12T16:09:46+08:00。柱图为 2026-11-13 至 2026-12-12 每日 Token，缺日期按零显示；包含缓存，不与账号接口或其他工具相加。</desc>
+<desc id="codex-overview-description">本机 Codex 日志累计 31,143,170,216 Token，会话活跃时长 946h 42m。北京时间快照 2026-12-12T17:09:24+08:00。柱图为 2026-11-13 至 2026-12-12 每日 Token，缺日期按零显示；包含缓存，不与账号接口或其他工具相加。</desc>
 <rect x="1" y="1" width="898" height="224" rx="16" fill="#161B27" stroke="#2A3346"/>
 <g font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif">
 <text x="32" y="35" fill="#E8EDF8" font-size="21" text-anchor="start" font-weight="600">Codex · 本机使用记录</text>
-<text x="32" y="59" fill="#B1BCD1" font-size="12" text-anchor="start" font-weight="400">快照 2026-12-12 16:09 · 北京时间</text>
+<text x="32" y="59" fill="#B1BCD1" font-size="12" text-anchor="start" font-weight="400">快照 2026-12-12 17:09 · 北京时间</text>
 <text x="32" y="112" fill="#E8EDF8" font-size="32" text-anchor="start" font-weight="600">31,143,170,216</text>
 <text x="32" y="136" fill="#B1BCD1" font-size="13" text-anchor="start" font-weight="400">累计 Token · 含缓存</text>
 <text x="32" y="177" fill="#7AA2F7" font-size="26" text-anchor="start" font-weight="600">946h 42m</text>
