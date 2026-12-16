@@ -79,15 +79,15 @@ class ProfileReadmeTests(unittest.TestCase):
                     self.assertTrue(path.is_file())
         self.assertEqual(images.count("metrics.plugin.calendar.full.svg"), 1)
 
-    def test_core_order_and_source_distinction(self):
+    def test_core_chart_order_and_links(self):
         expected = ["assets/codex-overview.svg", "assets/codex-plan-timeline.svg",
                     "assets/codex-activity-daily.svg"]
         locations = [self.readme.index(source) for source in expected]
         self.assertEqual(locations, sorted(locations))
-        self.assertIn("本机日志", self.readme)
-        self.assertIn("账号活动", self.readme)
-        self.assertIn("口径不同，不相加", self.readme)
-        self.assertIn("不代表实际账单起止日", self.readme)
+        self.assertNotIn("套餐时间线来自日志观测", self.readme)
+        self.assertNotIn("以下图表来自 Codex 账号接口", self.readme)
+        self.assertNotIn("[架构与统计说明]", self.readme)
+        self.assertNotIn("[设计系统]", self.readme)
         self.assertRegex(self.readme,
                          r"\[!\[[^\]]+\]\(assets/codex-activity-daily\.svg\)\]"
                          r"\(https://raw\.githubusercontent\.com/"
@@ -308,7 +308,7 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertEqual(parsed.errors, [])
         self.assertEqual(parsed.stack, [])
         self.assertIn("github-contribution-grid-snake-dark.svg", replaced)
-        self.assertIn("[架构与统计说明](docs/profile-statistics.md)", replaced)
+        self.assertIn("metrics.plugin.people.followers.svg", replaced)
 
     def test_existing_sources_are_retained_without_a_duplicate_diary(self):
         self.assertNotIn("<summary>东京", self.readme)

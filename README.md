@@ -139,17 +139,11 @@ TeX                      1 repo              ⬛⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜�
 
 [![Codex 套餐时间线：Plus、Pro 100 与 Pro 200 的日志观测日期](assets/codex-plan-timeline.svg)](https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/main/assets/codex-plan-timeline.svg)
 
-套餐时间线来自日志观测，不代表实际账单起止日；虚线表示不同套餐之间缺少记录。
-
-**账号活动** · 以下图表来自 Codex 账号接口，与上面的本机日志口径不同，不相加。
-
 [![Codex 账号每日 Token 活动热力图，打开原图后可悬停查看每日用量](assets/codex-activity-daily.svg)](https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/main/assets/codex-activity-daily.svg)
 
 点击图表打开 SVG 原图，悬停查看每日用量。
 
 ---
-
-[架构与统计说明](docs/profile-statistics.md) · [设计系统](design-system/sakuraloveforever/MASTER.md)
 
 <p align="center">
   <img src="metrics.plugin.people.followers.svg" alt="GitHub 关注者">
