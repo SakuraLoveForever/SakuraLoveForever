@@ -1,50 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="226" viewBox="0 0 900 226" role="img" aria-labelledby="codex-overview-title codex-overview-description">
 <title id="codex-overview-title">Codex 本机使用记录</title>
-<desc id="codex-overview-description">本机 Codex 日志累计 34,263,360,373 Token，会话活跃时长 1027h 22m。北京时间快照 2026-12-21T23:09:53+08:00。柱图为 2026-11-22 至 2026-12-21 每日 Token，缺日期按零显示；包含缓存，不与账号接口或其他工具相加。</desc>
+<desc id="codex-overview-description">本机 Codex 日志累计 34,277,649,563 Token，会话活跃时长 1028h 03m。北京时间快照 2026-12-22T00:09:35+08:00。柱图为 2026-11-23 至 2026-12-22 每日 Token，缺日期按零显示；包含缓存，不与账号接口或其他工具相加。</desc>
 <rect x="1" y="1" width="898" height="224" rx="16" fill="#161B27" stroke="#2A3346"/>
 <g font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif">
 <text x="32" y="35" fill="#E8EDF8" font-size="21" text-anchor="start" font-weight="600">Codex · 本机使用记录</text>
-<text x="32" y="59" fill="#B1BCD1" font-size="12" text-anchor="start" font-weight="400">快照 2026-12-21 23:09 · 北京时间</text>
-<text x="32" y="112" fill="#E8EDF8" font-size="32" text-anchor="start" font-weight="600">34,263,360,373</text>
+<text x="32" y="59" fill="#B1BCD1" font-size="12" text-anchor="start" font-weight="400">快照 2026-12-22 00:09 · 北京时间</text>
+<text x="32" y="112" fill="#E8EDF8" font-size="32" text-anchor="start" font-weight="600">34,277,649,563</text>
 <text x="32" y="136" fill="#B1BCD1" font-size="13" text-anchor="start" font-weight="400">累计 Token · 含缓存</text>
-<text x="32" y="177" fill="#7AA2F7" font-size="26" text-anchor="start" font-weight="600">1027h 22m</text>
+<text x="32" y="177" fill="#7AA2F7" font-size="26" text-anchor="start" font-weight="600">1028h 03m</text>
 <text x="32" y="199" fill="#B1BCD1" font-size="13" text-anchor="start" font-weight="400">会话活跃时长</text>
 <path d="M 440 82 V 199" stroke="#2A3346"/>
 <text x="472" y="35" fill="#E8EDF8" font-size="16" text-anchor="start" font-weight="600">近 30 日 Token</text>
-<text x="472" y="59" fill="#B1BCD1" font-size="13" text-anchor="start" font-weight="400">合计 13,297,757,804</text>
+<text x="472" y="59" fill="#B1BCD1" font-size="13" text-anchor="start" font-weight="400">合计 13,246,419,667</text>
 <path d="M 472 170 H 868" stroke="#2A3346"/>
-<rect x="472.0" y="166.38" width="9.2" height="3.62" rx="2" fill="#7AA2F7"><title>2026-11-22 · 65,627,327</title></rect>
-<rect x="485.2" y="139.44" width="9.2" height="30.56" rx="2" fill="#7AA2F7"><title>2026-11-23 · 554,647,124</title></rect>
-<rect x="498.4" y="110.58" width="9.2" height="59.42" rx="2" fill="#7AA2F7"><title>2026-11-24 · 1,078,533,935</title></rect>
-<rect x="511.6" y="136.20" width="9.2" height="33.8" rx="2" fill="#7AA2F7"><title>2026-11-25 · 613,393,766</title></rect>
-<rect x="524.8" y="111.43" width="9.2" height="58.57" rx="2" fill="#7AA2F7"><title>2026-11-26 · 1,062,988,765</title></rect>
-<rect x="538.0" y="136.42" width="9.2" height="33.58" rx="2" fill="#7AA2F7"><title>2026-11-27 · 609,527,449</title></rect>
-<rect x="551.2" y="155.70" width="9.2" height="14.3" rx="2" fill="#7AA2F7"><title>2026-11-28 · 259,531,243</title></rect>
-<rect x="564.4" y="126.09" width="9.2" height="43.91" rx="2" fill="#7AA2F7"><title>2026-11-29 · 797,052,150</title></rect>
-<rect x="577.6" y="160.90" width="9.2" height="9.1" rx="2" fill="#7AA2F7"><title>2026-11-30 · 165,214,891</title></rect>
-<rect x="590.8" y="167.89" width="9.2" height="2.11" rx="2" fill="#7AA2F7"><title>2026-12-01 · 38,256,332</title></rect>
-<rect x="604.0" y="146.01" width="9.2" height="23.99" rx="2" fill="#7AA2F7"><title>2026-12-02 · 435,383,960</title></rect>
-<rect x="617.2" y="86.00" width="9.2" height="84.0" rx="2" fill="#7AA2F7"><title>2026-12-03 · 1,524,590,421</title></rect>
-<rect x="630.4" y="165.23" width="9.2" height="4.77" rx="2" fill="#7AA2F7"><title>2026-12-04 · 86,628,218</title></rect>
-<rect x="643.6" y="129.75" width="9.2" height="40.25" rx="2" fill="#7AA2F7"><title>2026-12-05 · 730,568,485</title></rect>
-<rect x="656.8" y="163.14" width="9.2" height="6.86" rx="2" fill="#7AA2F7"><title>2026-12-06 · 124,440,152</title></rect>
-<rect x="670.0" y="168.00" width="9.2" height="2" rx="2" fill="#7AA2F7"><title>2026-12-07 · 2,663,188</title></rect>
-<rect x="683.2" y="168.00" width="9.2" height="2" rx="2" fill="#30394C"><title>2026-12-08 · 0</title></rect>
-<rect x="696.4" y="168.00" width="9.2" height="2" rx="2" fill="#30394C"><title>2026-12-09 · 0</title></rect>
-<rect x="709.6" y="160.88" width="9.2" height="9.12" rx="2" fill="#7AA2F7"><title>2026-12-10 · 165,559,379</title></rect>
-<rect x="722.8" y="147.25" width="9.2" height="22.75" rx="2" fill="#7AA2F7"><title>2026-12-11 · 412,857,103</title></rect>
-<rect x="736.0" y="87.54" width="9.2" height="82.46" rx="2" fill="#7AA2F7"><title>2026-12-12 · 1,496,620,502</title></rect>
-<rect x="749.2" y="165.28" width="9.2" height="4.72" rx="2" fill="#7AA2F7"><title>2026-12-13 · 85,622,611</title></rect>
-<rect x="762.4" y="168.00" width="9.2" height="2" rx="2" fill="#30394C"><title>2026-12-14 · 0</title></rect>
-<rect x="775.6" y="154.28" width="9.2" height="15.72" rx="2" fill="#7AA2F7"><title>2026-12-15 · 285,315,527</title></rect>
-<rect x="788.8" y="141.83" width="9.2" height="28.17" rx="2" fill="#7AA2F7"><title>2026-12-16 · 511,314,464</title></rect>
-<rect x="802.0" y="141.05" width="9.2" height="28.95" rx="2" fill="#7AA2F7"><title>2026-12-17 · 525,364,625</title></rect>
-<rect x="815.2" y="151.75" width="9.2" height="18.25" rx="2" fill="#7AA2F7"><title>2026-12-18 · 331,227,869</title></rect>
-<rect x="828.4" y="168.00" width="9.2" height="2" rx="2" fill="#30394C"><title>2026-12-19 · 0</title></rect>
-<rect x="841.6" y="148.33" width="9.2" height="21.67" rx="2" fill="#7AA2F7"><title>2026-12-20 · 393,289,110</title></rect>
-<rect x="854.8" y="118.12" width="9.2" height="51.88" rx="2" fill="#7AA2F7"><title>2026-12-21 · 941,539,208</title></rect>
-<text x="472" y="190" fill="#B1BCD1" font-size="12" text-anchor="start" font-weight="400">11/22</text>
-<text x="670" y="190" fill="#B1BCD1" font-size="12" text-anchor="middle" font-weight="400">12/06</text>
-<text x="868" y="190" fill="#B1BCD1" font-size="12" text-anchor="end" font-weight="400">12/21</text>
+<rect x="472.0" y="139.44" width="9.2" height="30.56" rx="2" fill="#7AA2F7"><title>2026-11-23 · 554,647,124</title></rect>
+<rect x="485.2" y="110.58" width="9.2" height="59.42" rx="2" fill="#7AA2F7"><title>2026-11-24 · 1,078,533,935</title></rect>
+<rect x="498.4" y="136.20" width="9.2" height="33.8" rx="2" fill="#7AA2F7"><title>2026-11-25 · 613,393,766</title></rect>
+<rect x="511.6" y="111.43" width="9.2" height="58.57" rx="2" fill="#7AA2F7"><title>2026-11-26 · 1,062,988,765</title></rect>
+<rect x="524.8" y="136.42" width="9.2" height="33.58" rx="2" fill="#7AA2F7"><title>2026-11-27 · 609,527,449</title></rect>
+<rect x="538.0" y="155.70" width="9.2" height="14.3" rx="2" fill="#7AA2F7"><title>2026-11-28 · 259,531,243</title></rect>
+<rect x="551.2" y="126.09" width="9.2" height="43.91" rx="2" fill="#7AA2F7"><title>2026-11-29 · 797,052,150</title></rect>
+<rect x="564.4" y="160.90" width="9.2" height="9.1" rx="2" fill="#7AA2F7"><title>2026-11-30 · 165,214,891</title></rect>
+<rect x="577.6" y="167.89" width="9.2" height="2.11" rx="2" fill="#7AA2F7"><title>2026-12-01 · 38,256,332</title></rect>
+<rect x="590.8" y="146.01" width="9.2" height="23.99" rx="2" fill="#7AA2F7"><title>2026-12-02 · 435,383,960</title></rect>
+<rect x="604.0" y="86.00" width="9.2" height="84.0" rx="2" fill="#7AA2F7"><title>2026-12-03 · 1,524,590,421</title></rect>
+<rect x="617.2" y="165.23" width="9.2" height="4.77" rx="2" fill="#7AA2F7"><title>2026-12-04 · 86,628,218</title></rect>
+<rect x="630.4" y="129.75" width="9.2" height="40.25" rx="2" fill="#7AA2F7"><title>2026-12-05 · 730,568,485</title></rect>
+<rect x="643.6" y="163.14" width="9.2" height="6.86" rx="2" fill="#7AA2F7"><title>2026-12-06 · 124,440,152</title></rect>
+<rect x="656.8" y="168.00" width="9.2" height="2" rx="2" fill="#7AA2F7"><title>2026-12-07 · 2,663,188</title></rect>
+<rect x="670.0" y="168.00" width="9.2" height="2" rx="2" fill="#30394C"><title>2026-12-08 · 0</title></rect>
+<rect x="683.2" y="168.00" width="9.2" height="2" rx="2" fill="#30394C"><title>2026-12-09 · 0</title></rect>
+<rect x="696.4" y="160.88" width="9.2" height="9.12" rx="2" fill="#7AA2F7"><title>2026-12-10 · 165,559,379</title></rect>
+<rect x="709.6" y="147.25" width="9.2" height="22.75" rx="2" fill="#7AA2F7"><title>2026-12-11 · 412,857,103</title></rect>
+<rect x="722.8" y="87.54" width="9.2" height="82.46" rx="2" fill="#7AA2F7"><title>2026-12-12 · 1,496,620,502</title></rect>
+<rect x="736.0" y="165.28" width="9.2" height="4.72" rx="2" fill="#7AA2F7"><title>2026-12-13 · 85,622,611</title></rect>
+<rect x="749.2" y="168.00" width="9.2" height="2" rx="2" fill="#30394C"><title>2026-12-14 · 0</title></rect>
+<rect x="762.4" y="154.28" width="9.2" height="15.72" rx="2" fill="#7AA2F7"><title>2026-12-15 · 285,315,527</title></rect>
+<rect x="775.6" y="141.83" width="9.2" height="28.17" rx="2" fill="#7AA2F7"><title>2026-12-16 · 511,314,464</title></rect>
+<rect x="788.8" y="141.05" width="9.2" height="28.95" rx="2" fill="#7AA2F7"><title>2026-12-17 · 525,364,625</title></rect>
+<rect x="802.0" y="151.75" width="9.2" height="18.25" rx="2" fill="#7AA2F7"><title>2026-12-18 · 331,227,869</title></rect>
+<rect x="815.2" y="168.00" width="9.2" height="2" rx="2" fill="#30394C"><title>2026-12-19 · 0</title></rect>
+<rect x="828.4" y="148.33" width="9.2" height="21.67" rx="2" fill="#7AA2F7"><title>2026-12-20 · 393,289,110</title></rect>
+<rect x="841.6" y="117.65" width="9.2" height="52.35" rx="2" fill="#7AA2F7"><title>2026-12-21 · 950,109,231</title></rect>
+<rect x="854.8" y="168.00" width="9.2" height="2" rx="2" fill="#7AA2F7"><title>2026-12-22 · 5,719,167</title></rect>
+<text x="472" y="190" fill="#B1BCD1" font-size="12" text-anchor="start" font-weight="400">11/23</text>
+<text x="670" y="190" fill="#B1BCD1" font-size="12" text-anchor="middle" font-weight="400">12/07</text>
+<text x="868" y="190" fill="#B1BCD1" font-size="12" text-anchor="end" font-weight="400">12/22</text>
 </g>
 </svg>
