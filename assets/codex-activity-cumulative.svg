@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1172" height="302" viewBox="0 0 1172 302" role="img" aria-labelledby="activity-cumulative-title activity-cumulative-description">
-<title id="activity-cumulative-title">Codex Token 活动 · 累计 Token · 窗口内累计 35,971,617,074 · 账号累计 35,971,617,074</title>
-<desc id="activity-cumulative-description">2025-12-22 至 2026-12-22。账号接口统计，非本机日志统计。每日色阶以窗口内最高日用量分级，周图包含最后一个未完成周。窗口内累计 35,971,617,074 Token · 账号累计 35,971,617,074。</desc>
+<title id="activity-cumulative-title">Codex Token 活动 · 累计 Token · 窗口内累计 35,976,831,121 · 账号累计 35,976,831,121</title>
+<desc id="activity-cumulative-description">2025-12-22 至 2026-12-22。账号接口统计，非本机日志统计。每日色阶以窗口内最高日用量分级，周图包含最后一个未完成周。窗口内累计 35,976,831,121 Token · 账号累计 35,976,831,121。</desc>
 <rect x="1" y="1" width="1170" height="300" rx="16" fill="#161B27" stroke="#2A3346"/>
 <g font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif">
 <text x="64" y="44" fill="#E8EDF8" font-size="23" text-anchor="start" font-weight="600">Codex · 账号活动</text>
-<text x="64" y="74" fill="#B1BCD1" font-size="15" text-anchor="start" font-weight="400">窗口内累计 35,971,617,074 · 账号累计 35,971,617,074</text>
+<text x="64" y="74" fill="#B1BCD1" font-size="15" text-anchor="start" font-weight="400">窗口内累计 35,976,831,121 · 账号累计 35,976,831,121</text>
 <text x="1108" y="44" fill="#BB9AF7" font-size="16" text-anchor="end" font-weight="400">累计 Token</text>
-<polyline points="72,240 92,240 112,240 132,240 152,240 172,240 192,240 212,240 232,240 252,240 272,240 292,240 312,240 332,240 352,240 372,240 392,240 412,240 432,240 452,239 472,239 492,238 512,238 532,238 552,238 572,238 592,238 612,238 632,238 652,238 672,238 692,238 712,237 732,235 752,233 772,233 792,231 812,231 832,230 852,229 872,228 892,226 912,225 932,221 952,218 972,204 992,169 1012,158 1032,141 1052,129 1072,120 1092,109 1112,108" fill="none" stroke="#BB9AF7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="72,240 92,240 112,240 132,240 152,240 172,240 192,240 212,240 232,240 252,240 272,240 292,240 312,240 332,240 352,240 372,240 392,240 412,240 432,240 452,239 472,239 492,238 512,238 532,238 552,238 572,238 592,238 612,238 632,238 652,238 672,238 692,238 712,237 732,235 752,233 772,233 792,231 812,231 832,230 852,229 872,228 892,226 912,225 932,221 952,218 972,204 992,169 1012,158 1032,141 1052,130 1072,120 1092,109 1112,108" fill="none" stroke="#BB9AF7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="64" y="263" fill="#B1BCD1" font-size="15" text-anchor="start" font-weight="400">2025-12-22 — 2026-12-22</text>
 <text x="1108" y="282" fill="#B1BCD1" font-size="12" text-anchor="end" font-weight="400">数据源：Codex 账号接口</text>
 </g>
