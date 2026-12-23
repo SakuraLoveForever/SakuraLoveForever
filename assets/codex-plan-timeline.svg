@@ -5,33 +5,33 @@
 <g font-family="Segoe UI, Microsoft YaHei, sans-serif">
 <text x="33.00" y="26" font-size="21" fill="#E8EDF8" text-anchor="start" dominant-baseline="middle" font-weight="700">Codex 套餐时间线</text>
 <text x="867.00" y="26" font-size="12" fill="#B1BCD1" text-anchor="end" dominant-baseline="middle" font-weight="400">2026 · 北京时间 · 本机日志观测</text>
-<rect x="33.00" y="73.5" width="513.74" height="9" rx="4.5" fill="#7AA2F7"><title>Plus · 2026-08-20 — 2026-11-04</title></rect>
-<path d="M 546.74 78 H 560.09" fill="none" stroke="#788099" stroke-width="4" stroke-dasharray="3 4"><title>缺记录 · 2026-11-05 — 2026-11-06</title></path>
-<rect x="560.09" y="73.5" width="56.71" height="9" rx="4.5" fill="#BB9AF7"><title>Pro 100 · 2026-11-07 — 2026-11-15</title></rect>
-<rect x="616.80" y="73.5" width="150.12" height="9" rx="4.5" fill="#E0AF68"><title>Pro 200 · 2026-11-15 — 2026-12-07</title></rect>
-<path d="M 766.92 78 H 780.26" fill="none" stroke="#788099" stroke-width="4" stroke-dasharray="3 4"><title>缺记录 · 2026-12-08 — 2026-12-09</title></path>
-<rect x="780.26" y="73.5" width="3.34" height="9" rx="4.5" fill="#7AA2F7"><title>Plus · 2026-12-10 — 2026-12-10</title></rect>
-<rect x="783.60" y="73.5" width="83.40" height="9" rx="4.5" fill="#BB9AF7"><title>Pro 100 · 2026-12-10 — 2026-12-22</title></rect>
+<rect x="33.00" y="73.5" width="509.67" height="9" rx="4.5" fill="#7AA2F7"><title>Plus · 2026-08-20 — 2026-11-04</title></rect>
+<path d="M 542.67 78 H 555.90" fill="none" stroke="#788099" stroke-width="4" stroke-dasharray="3 4"><title>缺记录 · 2026-11-05 — 2026-11-06</title></path>
+<rect x="555.90" y="73.5" width="56.26" height="9" rx="4.5" fill="#BB9AF7"><title>Pro 100 · 2026-11-07 — 2026-11-15</title></rect>
+<rect x="612.17" y="73.5" width="148.93" height="9" rx="4.5" fill="#E0AF68"><title>Pro 200 · 2026-11-15 — 2026-12-07</title></rect>
+<path d="M 761.10 78 H 774.33" fill="none" stroke="#788099" stroke-width="4" stroke-dasharray="3 4"><title>缺记录 · 2026-12-08 — 2026-12-09</title></path>
+<rect x="774.33" y="73.5" width="3.31" height="9" rx="4.5" fill="#7AA2F7"><title>Plus · 2026-12-10 — 2026-12-10</title></rect>
+<rect x="777.64" y="73.5" width="89.36" height="9" rx="4.5" fill="#BB9AF7"><title>Pro 100 · 2026-12-10 — 2026-12-23</title></rect>
 <path d="M 33.00 89 V 95" stroke="#49556C"/>
 <text x="33.00" y="107" font-size="13" fill="#B1BCD1" text-anchor="start" dominant-baseline="middle" font-weight="400">08/20</text>
 <path d="M 867.00 89 V 95" stroke="#49556C"/>
-<text x="867.00" y="107" font-size="13" fill="#B1BCD1" text-anchor="end" dominant-baseline="middle" font-weight="400">12/22</text>
-<path d="M 113.06 89 V 95" stroke="#49556C"/>
-<text x="113.06" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">09/01</text>
-<path d="M 313.22 89 V 95" stroke="#49556C"/>
-<text x="313.22" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">10/01</text>
-<path d="M 520.06 89 V 95" stroke="#49556C"/>
-<text x="520.06" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">11/01</text>
-<path d="M 540.07 67 V 61" stroke="#49556C"/>
-<text x="540.07" y="54" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">11/04</text>
-<path d="M 613.46 89 V 95" stroke="#49556C"/>
-<text x="613.46" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">11/15</text>
-<path d="M 720.22 89 V 95" stroke="#49556C"/>
-<text x="720.22" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">12/01</text>
-<path d="M 760.25 67 V 61" stroke="#49556C"/>
-<text x="760.25" y="54" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">12/07</text>
-<path d="M 780.26 89 V 95" stroke="#49556C"/>
-<text x="780.26" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">12/10</text>
+<text x="867.00" y="107" font-size="13" fill="#B1BCD1" text-anchor="end" dominant-baseline="middle" font-weight="400">12/23</text>
+<path d="M 112.43 89 V 95" stroke="#49556C"/>
+<text x="112.43" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">09/01</text>
+<path d="M 311.00 89 V 95" stroke="#49556C"/>
+<text x="311.00" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">10/01</text>
+<path d="M 516.19 89 V 95" stroke="#49556C"/>
+<text x="516.19" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">11/01</text>
+<path d="M 536.05 67 V 61" stroke="#49556C"/>
+<text x="536.05" y="54" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">11/04</text>
+<path d="M 608.86 89 V 95" stroke="#49556C"/>
+<text x="608.86" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">11/15</text>
+<path d="M 714.76 89 V 95" stroke="#49556C"/>
+<text x="714.76" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">12/01</text>
+<path d="M 754.48 67 V 61" stroke="#49556C"/>
+<text x="754.48" y="54" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">12/07</text>
+<path d="M 774.33 89 V 95" stroke="#49556C"/>
+<text x="774.33" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">12/10</text>
 <rect x="33" y="134" width="18" height="6" rx="3" fill="#7AA2F7"/>
 <text x="59.00" y="137" font-size="14" fill="#D7DFF0" text-anchor="start" dominant-baseline="middle" font-weight="400">Plus</text>
 <rect x="133" y="134" width="18" height="6" rx="3" fill="#BB9AF7"/>
