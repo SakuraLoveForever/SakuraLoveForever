@@ -10,7 +10,7 @@ README 只使用 GitHub 原生 Markdown 和安全 HTML。允许居中 `div` / `p
 
 1. 顶部以 `900 × 28` 本地细线眉标开场，文案为 `APRIL IN TOKYO · 夜樱手记`。随后是原有四句动态打字、简洁导航、六枚统一徽章和直接可见的贡献蛇。
 2. 贡献蛇之后紧接 `## GitHub 日常` 标题和夜间彩虹 3D 贡献动图 `profile-3d-contrib/profile-night-rainbow.svg`，点击可打开原图。随后依次展示固定配对的第三方 2 × 2 统计矩阵和全宽两列、最多 12 项的最近 Star。
-3. GitHub 日常末尾的原生折叠区收纳活动日历、Metrics 语言图与 WakaTime 周报完整原文。默认折叠，标题为「展开更多原始记录：活动日历 · 语言统计 · WakaTime 周报原文」。
+3. GitHub 日常末尾的原生折叠区只收纳 WakaTime 周报完整原文，默认折叠，标题为「展开 WakaTime 周报原文」。
 4. `## AI 使用记录` 位于折叠区之后，直接展示 Codex 本机日志总览、套餐观测时间线、账号每日活动三张卡片。本机日志和账号接口保留独立口径。
 5. 关注者墙位于页面底部。两项导航与真实二级标题同序并逐一对应，移动整个二级标题区块即可交换 AI 与 GitHub 的位置。
 
@@ -86,7 +86,7 @@ README 只使用 GitHub 原生 Markdown 和安全 HTML。允许居中 `div` / `p
 - 上行两个链接间保留 `&nbsp;` 和自然换行，下行两个链接直接相邻。图片不设置固定高度、不拉伸，右下卡保持上游透明边距。
 - 综合统计继续 `card_width=495`。语言图继续 `layout=compact&langs_count=6&card_width=315`。保留原链接、用户名、服务端点与 `tokyonight` 兼容参数。
 - 综合统计与语言图显式使用 `bg_color=131824`、`border_color=252e42`、`title_color=f5b7d0`、`icon_color=7aa2f7`、`text_color=c9d3e7`。Streak 使用同色背景、边框、樱粉环与标签、金色火焰、浅色数字、灰蓝辅助文字。`stats-cards` 保留原真实源与支持的主题参数。
-- 最近 Star 保留全宽 `100%`、Metrics 原生 `config_display: large`、最多 12 项两列布局。关注者、语言和活动日历保留原产物及其更新工作流。
+- 最近 Star 保留全宽 `100%`、Metrics 原生 `config_display: large`、最多 12 项两列布局。主页保留关注者墙，移除 Metrics 多年活动日历和语言统计图的展示，保留生成文件与更新工作流。
 - 唯一的 `<!--START_SECTION:waka-->` 与 `<!--END_SECTION:waka-->` 注释、原文、空格和换行全部保留。`details` 在开始注释之前打开，在结束注释之后闭合。机器人只拥有标记内部，外层 HTML 不进入替换区域。
 
 ## 可访问性与验收

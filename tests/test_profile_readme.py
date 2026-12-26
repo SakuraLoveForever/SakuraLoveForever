@@ -72,7 +72,7 @@ class ProfileReadmeTests(unittest.TestCase):
             self.assertNotIn("style", attrs)
             self.assertFalse(any(name.lower().startswith("on") for name in attrs))
 
-    def test_local_images_exist_and_calendar_is_not_duplicated(self):
+    def test_local_images_and_link_targets_exist(self):
         images = [attrs["src"] for attrs, _ in self.html.images]
         images += re.findall(r"!\[[^\]]*\]\(([^)]+)\)", self.readme)
         links = self.html.links + re.findall(r"\]\(([^)]+)\)", self.readme)
@@ -84,7 +84,6 @@ class ProfileReadmeTests(unittest.TestCase):
                     path = (ROOT / unquote(parsed.path)).resolve()
                     self.assertTrue(path.is_relative_to(ROOT))
                     self.assertTrue(path.is_file())
-        self.assertEqual(images.count("metrics.plugin.calendar.full.svg"), 1)
 
     def test_core_chart_order_and_links(self):
         expected = ["## GitHub 日常", "profile-3d-contrib/profile-night-rainbow.svg",
@@ -212,18 +211,16 @@ class ProfileReadmeTests(unittest.TestCase):
         snake_end = self.readme.index("</div>", self.readme.index(snakes[0])) + len("</div>")
         self.assertTrue(self.readme[snake_end:].lstrip().startswith("## GitHub 日常\n"))
 
-    def test_github_images_are_centered_and_only_raw_records_are_collapsed(self):
+    def test_github_images_are_centered_and_visible_outside_the_weekly_report(self):
         expected = ["GitHub 综合统计", "GitHub 连续贡献统计", "GitHub 常用语言",
-                    "GitHub 统计卡片", "最近 Star 的仓库（两列，最多 12 个）",
-                    "GitHub 活动日历，来自 lowlighter/metrics", "编程语言统计", "GitHub 关注者"]
+                    "GitHub 统计卡片", "最近 Star 的仓库（两列，最多 12 个）", "GitHub 关注者"]
         images = [(attrs, stack) for attrs, stack in self.html.images if attrs.get("alt") in expected]
         self.assertEqual([attrs["alt"] for attrs, _ in images], expected)
         self.assertRegex(self.readme, r'metrics\.plugin\.people\.followers\.svg"[^>]*>\s*</p>\s*\Z')
         for attrs, stack in images:
             with self.subTest(src=attrs["src"]):
                 self.assertIn(("p", {"align": "center"}), stack)
-                self.assertEqual("details" in [tag for tag, _ in stack],
-                                 attrs["src"] in {"metrics.plugin.calendar.full.svg", "metrics.languages.svg"})
+                self.assertNotIn("details", [tag for tag, _ in stack])
                 if attrs["src"] == "metrics.plugin.stars.svg":
                     self.assertEqual(attrs.get("width"), "100%")
                     self.assertNotIn("height", attrs)
@@ -376,24 +373,20 @@ class ProfileReadmeTests(unittest.TestCase):
         svg = (ROOT / source).read_text(encoding="utf-8")
         self.assertRegex(svg, r"@keyframes\b|<animate(?:Transform|Motion)?\b")
 
-    def test_single_disclosure_contains_calendar_languages_and_waka_only(self):
+    def test_single_disclosure_contains_only_the_waka_report(self):
         self.assertEqual(self.readme.count("<details>"), 1)
         self.assertEqual(self.readme.count("</details>"), 1)
         self.assertEqual(self.readme.count("<summary>"), 1)
         match = re.search(r"<details>\s*<summary>(.*?)</summary>(.*?)</details>",
                           self.readme, re.S)
         self.assertIsNotNone(match)
-        self.assertEqual(match[1],
-                         "展开更多原始记录：活动日历 · 语言统计 · WakaTime 周报原文")
-        self.assertNotIn("profile-3d-contrib/", match[2])
+        self.assertEqual(match[1], "展开 WakaTime 周报原文")
+        self.assertEqual(match[2].strip(), WAKA.search(self.readme).group())
         for source in ("metrics.plugin.calendar.full.svg", "metrics.languages.svg"):
-            self.assertIn(source, match[2])
-        self.assertIn(WAKA.search(self.readme).group(), match[2])
+            self.assertNotIn(source, self.readme)
         for source in ("assets/codex-activity-weekly.svg", "assets/codex-activity-cumulative.svg",
                        "data%2Fbadges%2F", "assets/ai-usage.png"):
             self.assertNotIn(source, self.readme)
-        self.assertNotIn("metrics.plugin.stars.svg", match[2])
-        self.assertNotIn("metrics.plugin.people.followers.svg", match[2])
         self.assertLess(match.end(), self.readme.index("## AI 使用记录"))
 
     def test_waka_bot_can_replace_its_unique_section_without_breaking_containers(self):
@@ -427,7 +420,7 @@ class ProfileReadmeTests(unittest.TestCase):
                        "wakatime.com/@SakuraLoveForever", "komarev.com/ghpvc/",
                        "assets/codex-overview.svg", "assets/codex-plan-timeline.svg",
                        "assets/codex-activity-daily.svg", "profile-3d-contrib/profile-night-rainbow.svg",
-                       "metrics.languages.svg", "metrics.plugin.stars.svg",
+                       "metrics.plugin.stars.svg",
                        "metrics.plugin.people.followers.svg", "github-stats-extended.vercel.app/api?",
                        "github-stats-extended.vercel.app/api/top-langs/?",
                        "github-readme-streak-stats.herokuapp.com", "stats-cards-hk5o.vercel.app/api/github"]:

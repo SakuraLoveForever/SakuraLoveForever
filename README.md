@@ -52,12 +52,7 @@
 </p>
 
 <details>
-<summary>展开更多原始记录：活动日历 · 语言统计 · WakaTime 周报原文</summary>
-
-<p align="center">
-  <a href="https://github.com/lowlighter/metrics"><img src="metrics.plugin.calendar.full.svg" alt="GitHub 活动日历，来自 lowlighter/metrics"></a>
-  <img src="metrics.languages.svg" alt="编程语言统计">
-</p>
+<summary>展开 WakaTime 周报原文</summary>
 
 <!--START_SECTION:waka-->
 **🐱 My GitHub Data** 
