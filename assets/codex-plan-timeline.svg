@@ -1,44 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="164" viewBox="0 0 900 164" role="img" aria-labelledby="plan-title plan-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="188" viewBox="0 0 900 188" role="img" aria-labelledby="plan-title plan-description">
 <title id="plan-title">Codex 套餐时间线</title>
-<desc id="plan-description">本机日志记录的套餐观测日期。蓝色 Plus，紫色 Pro 100，金色 Pro 200，灰色虚线为不同套餐之间缺少记录的日期。观测范围可能包含同套餐的无活动日。</desc>
-<rect x="1" y="1" width="898" height="162" rx="16" fill="#161B27" stroke="#2A3346"/>
-<g font-family="Segoe UI, Microsoft YaHei, sans-serif">
-<text x="33.00" y="26" font-size="21" fill="#E8EDF8" text-anchor="start" dominant-baseline="middle" font-weight="700">Codex 套餐时间线</text>
-<text x="867.00" y="26" font-size="12" fill="#B1BCD1" text-anchor="end" dominant-baseline="middle" font-weight="400">2026 · 北京时间 · 本机日志观测</text>
-<rect x="33.00" y="73.5" width="493.98" height="9" rx="4.5" fill="#7AA2F7"><title>Plus · 2026-08-20 — 2026-11-04</title></rect>
-<path d="M 526.98 78 H 539.82" fill="none" stroke="#788099" stroke-width="4" stroke-dasharray="3 4"><title>缺记录 · 2026-11-05 — 2026-11-06</title></path>
-<rect x="539.82" y="73.5" width="54.53" height="9" rx="4.5" fill="#BB9AF7"><title>Pro 100 · 2026-11-07 — 2026-11-15</title></rect>
-<rect x="594.35" y="73.5" width="144.35" height="9" rx="4.5" fill="#E0AF68"><title>Pro 200 · 2026-11-15 — 2026-12-07</title></rect>
-<path d="M 738.69 78 H 751.52" fill="none" stroke="#788099" stroke-width="4" stroke-dasharray="3 4"><title>缺记录 · 2026-12-08 — 2026-12-09</title></path>
-<rect x="751.52" y="73.5" width="3.21" height="9" rx="4.5" fill="#7AA2F7"><title>Plus · 2026-12-10 — 2026-12-10</title></rect>
-<rect x="754.73" y="73.5" width="112.27" height="9" rx="4.5" fill="#BB9AF7"><title>Pro 100 · 2026-12-10 — 2026-12-27</title></rect>
-<path d="M 33.00 89 V 95" stroke="#49556C"/>
-<text x="33.00" y="107" font-size="13" fill="#B1BCD1" text-anchor="start" dominant-baseline="middle" font-weight="400">08/20</text>
-<path d="M 867.00 89 V 95" stroke="#49556C"/>
-<text x="867.00" y="107" font-size="13" fill="#B1BCD1" text-anchor="end" dominant-baseline="middle" font-weight="400">12/27</text>
-<path d="M 109.98 89 V 95" stroke="#49556C"/>
-<text x="109.98" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">09/01</text>
-<path d="M 302.45 89 V 95" stroke="#49556C"/>
-<text x="302.45" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">10/01</text>
-<path d="M 501.32 89 V 95" stroke="#49556C"/>
-<text x="501.32" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">11/01</text>
-<path d="M 520.57 67 V 61" stroke="#49556C"/>
-<text x="520.57" y="54" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">11/04</text>
-<path d="M 591.14 89 V 95" stroke="#49556C"/>
-<text x="591.14" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">11/15</text>
-<path d="M 693.78 89 V 95" stroke="#49556C"/>
-<text x="693.78" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">12/01</text>
-<path d="M 732.28 67 V 61" stroke="#49556C"/>
-<text x="732.28" y="54" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">12/07</text>
-<path d="M 751.52 89 V 95" stroke="#49556C"/>
-<text x="751.52" y="107" font-size="13" fill="#B1BCD1" text-anchor="middle" dominant-baseline="middle" font-weight="400">12/10</text>
-<rect x="33" y="134" width="18" height="6" rx="3" fill="#7AA2F7"/>
-<text x="59.00" y="137" font-size="14" fill="#D7DFF0" text-anchor="start" dominant-baseline="middle" font-weight="400">Plus</text>
-<rect x="133" y="134" width="18" height="6" rx="3" fill="#BB9AF7"/>
-<text x="159.00" y="137" font-size="14" fill="#D7DFF0" text-anchor="start" dominant-baseline="middle" font-weight="400">Pro 100</text>
-<rect x="259" y="134" width="18" height="6" rx="3" fill="#E0AF68"/>
-<text x="285.00" y="137" font-size="14" fill="#D7DFF0" text-anchor="start" dominant-baseline="middle" font-weight="400">Pro 200</text>
-<path d="M 385 137 H 403" stroke="#788099" stroke-width="3" stroke-dasharray="3 4"/>
-<text x="411.00" y="137" font-size="14" fill="#D7DFF0" text-anchor="start" dominant-baseline="middle" font-weight="400">缺记录</text>
+<desc id="plan-description">本机日志记录的套餐观测日期。蓝色 Plus，紫色 Pro 100，金色 Pro 200，灰色虚线为不同套餐之间缺少记录的日期。观测范围可能包含同套餐的无活动日。各套餐天数按含首尾观测区间合计，同日切换分别计入当天。观测区间不代表账单周期。</desc>
+<defs>
+<linearGradient id="plan-surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#141A27"/><stop offset="1" stop-color="#0E131E"/></linearGradient>
+<linearGradient id="plan-plus" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7AA2F7"/><stop offset="1" stop-color="#5075C7"/></linearGradient>
+<linearGradient id="plan-prolite" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#BB9AF7"/><stop offset="1" stop-color="#8664BF"/></linearGradient>
+<linearGradient id="plan-pro" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#E0AF68"/><stop offset="1" stop-color="#AA7943"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="898" height="186" rx="16" fill="url(#plan-surface)" stroke="#252E42" stroke-width="1.2"/>
+<path d="M 17 1.6 H 883" fill="none" stroke="#F5B7D0" stroke-opacity=".22"/>
+<g font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="28" y="29" fill="#9AA7C0" font-size="10" text-anchor="start" font-weight="600" letter-spacing="1.6">SUBSCRIPTION TIMELINE</text>
+<text x="28" y="56" fill="#EDF2FC" font-size="21" text-anchor="start" font-weight="600" letter-spacing="0">Codex 套餐时间线</text>
+<rect x="550" y="27" width="322" height="28" rx="14.0" fill="#131824" stroke="#252E42"/>
+<text x="711.0" y="45.0" fill="#9AA7C0" font-size="10.918" text-anchor="middle" font-weight="400" letter-spacing="0">2026-08-20 — 2026-12-27 · 130 天 · 北京时间</text>
+<rect x="28" y="92" width="844" height="16" rx="8" fill="#0B0F18" stroke="#252E42"/>
+<rect x="28.0000" y="94.5" width="499.9077" height="11" rx="5.5" fill="url(#plan-plus)"><title>Plus · 2026-08-20 — 2026-11-04</title></rect>
+<path d="M 527.91 100 H 540.89" fill="none" stroke="#8B98B1" stroke-width="2" stroke-dasharray="2 4"><title>缺记录 · 2026-11-05 — 2026-11-06</title></path>
+<rect x="540.8923" y="94.5" width="55.1846" height="11" rx="5.5" fill="url(#plan-prolite)"><title>Pro 100 · 2026-11-07 — 2026-11-15</title></rect>
+<rect x="596.0769" y="94.5" width="146.0769" height="11" rx="5.5" fill="url(#plan-pro)"><title>Pro 200 · 2026-11-15 — 2026-12-07</title></rect>
+<path d="M 742.15 100 H 755.14" fill="none" stroke="#8B98B1" stroke-width="2" stroke-dasharray="2 4"><title>缺记录 · 2026-12-08 — 2026-12-09</title></path>
+<rect x="755.1385" y="94.5" width="3.2462" height="11" rx="5.5" fill="url(#plan-plus)"><title>Plus · 2026-12-10 — 2026-12-10</title></rect>
+<rect x="758.3846" y="94.5" width="113.6154" height="11" rx="5.5" fill="url(#plan-prolite)"><title>Pro 100 · 2026-12-10 — 2026-12-27</title></rect>
+<circle cx="540.8923" cy="100" r="5.4000" fill="none" stroke="#BB9AF7" stroke-width="1.0000" stroke-opacity=".22" pointer-events="none"/>
+<circle cx="540.8923" cy="100" r="3.0000" fill="#0B0F18" stroke="#BB9AF7" stroke-width="1.5000" pointer-events="none"/>
+<circle cx="596.0769" cy="100" r="5.4000" fill="none" stroke="#E0AF68" stroke-width="1.0000" stroke-opacity=".22" pointer-events="none"/>
+<circle cx="596.0769" cy="100" r="3.0000" fill="#0B0F18" stroke="#E0AF68" stroke-width="1.5000" pointer-events="none"/>
+<circle cx="755.1385" cy="100" r="1.4023" fill="none" stroke="#7AA2F7" stroke-width="0.2597" stroke-opacity=".22" pointer-events="none"/>
+<circle cx="755.1385" cy="100" r="0.7791" fill="#0B0F18" stroke="#7AA2F7" stroke-width="0.3895" pointer-events="none"/>
+<circle cx="758.3846" cy="100" r="1.4023" fill="none" stroke="#BB9AF7" stroke-width="0.2597" stroke-opacity=".22" pointer-events="none"/>
+<circle cx="758.3846" cy="100" r="0.7791" fill="#0B0F18" stroke="#BB9AF7" stroke-width="0.3895" pointer-events="none"/>
+<path d="M 28.00 110 V 116" stroke="#49556C"/>
+<text x="28" y="129" fill="#9AA7C0" font-size="11" text-anchor="start" font-weight="400" letter-spacing="0">08/20</text>
+<path d="M 872.00 110 V 116" stroke="#49556C"/>
+<text x="872" y="129" fill="#9AA7C0" font-size="11" text-anchor="end" font-weight="400" letter-spacing="0">12/27</text>
+<path d="M 105.91 110 V 116" stroke="#49556C"/>
+<text x="105.91" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">09/01</text>
+<path d="M 300.68 110 V 116" stroke="#49556C"/>
+<text x="300.68" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">10/01</text>
+<path d="M 501.94 110 V 116" stroke="#49556C"/>
+<text x="501.94" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">11/01</text>
+<path d="M 521.42 90 V 85" stroke="#49556C"/>
+<text x="521.42" y="77" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">11/04</text>
+<path d="M 592.83 110 V 116" stroke="#49556C"/>
+<text x="592.83" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">11/15</text>
+<path d="M 696.71 110 V 116" stroke="#49556C"/>
+<text x="696.71" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">12/01</text>
+<path d="M 735.66 90 V 85" stroke="#49556C"/>
+<text x="735.66" y="77" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">12/07</text>
+<path d="M 755.14 110 V 116" stroke="#49556C"/>
+<text x="755.14" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">12/10</text>
+<rect x="28" y="148" width="202" height="25" rx="12.5" fill="#131824" stroke="#252E42"/>
+<circle cx="76.80" cy="160.5" r="3" fill="#7AA2F7"/>
+<text x="135" y="165" fill="#7AA2F7" font-size="12" text-anchor="middle" font-weight="400" letter-spacing="0">Plus · 78 天</text>
+<rect x="242" y="148" width="202" height="25" rx="12.5" fill="#131824" stroke="#252E42"/>
+<circle cx="278.74" cy="160.5" r="3" fill="#BB9AF7"/>
+<text x="349" y="165" fill="#BB9AF7" font-size="12" text-anchor="middle" font-weight="400" letter-spacing="0">Pro 100 · 27 天</text>
+<rect x="456" y="148" width="202" height="25" rx="12.5" fill="#131824" stroke="#252E42"/>
+<circle cx="492.74" cy="160.5" r="3" fill="#E0AF68"/>
+<text x="563" y="165" fill="#E0AF68" font-size="12" text-anchor="middle" font-weight="400" letter-spacing="0">Pro 200 · 23 天</text>
+<rect x="670" y="148" width="202" height="25" rx="12.5" fill="#131824" stroke="#252E42"/>
+<path d="M 714.90 160.5 H 726.90" stroke="#8B98B1" stroke-width="2" stroke-dasharray="2 3"/>
+<text x="777" y="165" fill="#8B98B1" font-size="12" text-anchor="middle" font-weight="400" letter-spacing="0">缺记录 · 4 天</text>
 </g>
 </svg>

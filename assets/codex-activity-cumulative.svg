@@ -1,13 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1172" height="302" viewBox="0 0 1172 302" role="img" aria-labelledby="activity-cumulative-title activity-cumulative-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="248" viewBox="0 0 900 248" role="img" aria-labelledby="activity-cumulative-title activity-cumulative-description">
 <title id="activity-cumulative-title">Codex Token 活动 · 累计 Token · 窗口内累计 36,688,732,916 · 账号累计 36,688,732,916</title>
 <desc id="activity-cumulative-description">2025-12-22 至 2026-12-27。账号接口统计，非本机日志统计。每日色阶以窗口内最高日用量分级，周图包含最后一个未完成周。窗口内累计 36,688,732,916 Token · 账号累计 36,688,732,916。</desc>
-<rect x="1" y="1" width="1170" height="300" rx="16" fill="#161B27" stroke="#2A3346"/>
+<defs>
+<linearGradient id="activity-cumulative-surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#141A27"/><stop offset="1" stop-color="#0E131E"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="898" height="246" rx="16" fill="url(#activity-cumulative-surface)" stroke="#252E42" stroke-width="1.2"/>
+<path d="M 17 1.6 H 883" fill="none" stroke="#F5B7D0" stroke-opacity=".22"/>
 <g font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif">
-<text x="64" y="44" fill="#E8EDF8" font-size="23" text-anchor="start" font-weight="600">Codex · 账号活动</text>
-<text x="64" y="74" fill="#B1BCD1" font-size="15" text-anchor="start" font-weight="400">窗口内累计 36,688,732,916 · 账号累计 36,688,732,916</text>
-<text x="1108" y="44" fill="#BB9AF7" font-size="16" text-anchor="end" font-weight="400">累计 Token</text>
-<polyline points="72,240 92,240 112,240 132,240 152,240 172,240 192,240 212,240 232,240 252,240 272,240 292,240 312,240 332,240 352,240 372,240 392,240 412,240 432,240 452,239 472,239 492,238 512,238 532,238 552,238 572,238 592,238 612,238 632,238 652,238 672,238 692,238 712,237 732,235 752,233 772,233 792,231 812,231 832,230 852,229 872,228 892,227 912,225 932,221 952,219 972,205 992,171 1012,160 1032,142 1052,132 1072,123 1092,112 1112,108" fill="none" stroke="#BB9AF7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="64" y="263" fill="#B1BCD1" font-size="15" text-anchor="start" font-weight="400">2025-12-22 — 2026-12-27</text>
-<text x="1108" y="282" fill="#B1BCD1" font-size="12" text-anchor="end" font-weight="400">数据源：Codex 账号接口</text>
+<text x="28" y="29" fill="#9AA7C0" font-size="10" text-anchor="start" font-weight="600" letter-spacing="1.6">ACCOUNT ACTIVITY · 53 WEEKS</text>
+<text x="28" y="56" fill="#EDF2FC" font-size="21" text-anchor="start" font-weight="600" letter-spacing="0">Codex · 账号活动 · 累计 Token</text>
+<rect x="716" y="27" width="156" height="28" rx="14.0" fill="#131824" stroke="#252E42"/>
+<circle cx="731" cy="41.0" r="3" fill="#73DACA"/>
+<text x="800.0" y="45.0" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">数据源：账号接口</text>
+<text x="28" y="78" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">窗口内累计 36,688,732,916 · 账号累计 36,688,732,916</text>
+<text x="69.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">1月</text>
+<text x="131.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">2月</text>
+<text x="193.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">3月</text>
+<text x="270.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">4月</text>
+<text x="332.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">5月</text>
+<text x="410.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">6月</text>
+<text x="472.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">7月</text>
+<text x="534.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">8月</text>
+<text x="611.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">9月</text>
+<text x="673.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">10月</text>
+<text x="735.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">11月</text>
+<text x="813.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">12月</text>
+<path d="M 53.5 136 H 872" stroke="#252E42" stroke-dasharray="3 5"/>
+<path d="M 53.5 175 H 872" stroke="#252E42" stroke-dasharray="3 5"/>
+<path d="M 53.5 214 H 872" stroke="#252E42"/>
+<polyline points="59.75,214.0 75.25,214.0 90.75,214.0 106.25,214.0 121.75,214.0 137.25,214.0 152.75,214.0 168.25,214.0 183.75,214.0 199.25,214.0 214.75,214.0 230.25,214.0 245.75,214.0 261.25,214.0 276.75,214.0 292.25,214.0 307.75,214.0 323.25,214.0 338.75,213.84 354.25,213.32 369.75,213.18 385.25,212.8 400.75,212.67 416.25,212.67 431.75,212.67 447.25,212.67 462.75,212.67 478.25,212.67 493.75,212.67 509.25,212.67 524.75,212.67 540.25,212.67 555.75,211.4 571.25,210.44 586.75,208.77 602.25,208.37 617.75,206.96 633.25,206.7 648.75,206.12 664.25,205.55 679.75,204.93 695.25,203.56 710.75,202.13 726.25,199.29 741.75,197.11 757.25,186.2 772.75,159.42000000000002 788.25,150.7 803.75,137.18 819.25,128.64 834.75,121.66 850.25,112.99 865.75,110.0" fill="none" stroke="#BB9AF7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="235" fill="#8B98B1" font-size="11" text-anchor="start" font-weight="400" letter-spacing="0">2025-12-22 — 2026-12-27</text>
+<text x="872" y="235" fill="#8B98B1" font-size="11" text-anchor="end" font-weight="400" letter-spacing="0">周一开始 · 包含最后一个未完成周</text>
 </g>
 </svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="28" viewBox="0 0 900 28" role="img" aria-labelledby="header-title header-description">
+  <title id="header-title">APRIL IN TOKYO · 夜樱手记</title>
+  <desc id="header-description">左右渐隐的柔樱粉细线，衬托四月东京手记。</desc>
+  <defs>
+    <linearGradient id="rule-left"><stop stop-color="#F5B7D0" stop-opacity="0"/><stop offset="1" stop-color="#F5B7D0" stop-opacity="0.55"/></linearGradient>
+    <linearGradient id="rule-right"><stop stop-color="#F5B7D0" stop-opacity="0.55"/><stop offset="1" stop-color="#F5B7D0" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="28" y="13.5" width="282" height="1" fill="url(#rule-left)"/>
+  <rect x="590" y="13.5" width="282" height="1" fill="url(#rule-right)"/>
+  <rect x="326" y="2" width="248" height="24" rx="12" fill="#131824"/>
+  <text x="450" y="18" fill="#F5B7D0" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="500" letter-spacing="1.5" text-anchor="middle">APRIL IN TOKYO · 夜樱手记</text>
+</svg>

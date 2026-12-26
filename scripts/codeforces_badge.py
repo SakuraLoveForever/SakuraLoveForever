@@ -14,7 +14,8 @@ def refresh(output):
     rating = user.get("maxRating")
     if user.get("handle", "").casefold() != "sakura_love" or type(rating) is not int or rating <= 0:
         raise ValueError("Codeforces profile has no valid peak rating")
-    url = f"https://img.shields.io/badge/Codeforces-{rating}-FFB347?logo=codeforces&logoColor=white&style=flat"
+    url = (f"https://img.shields.io/badge/Codeforces-{rating}-E0AF68?logo=codeforces"
+           "&logoColor=white&style=flat-square&labelColor=131824&color=E0AF68")
     with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as response:
         svg = response.read()
     root = ElementTree.fromstring(svg)
