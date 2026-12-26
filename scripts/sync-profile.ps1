@@ -85,14 +85,15 @@ try {
         $dirty = & git status --porcelain
         if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect the Git working tree.' }
         if ($dirty) { throw 'Working tree is not clean; scheduled publication skipped.' }
-        $scriptHash = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash
+        # Windows PowerShell can inherit a newer host's incompatible module path.
+        $loadedScript = [System.IO.File]::ReadAllText($PSCommandPath)
         try {
             Invoke-NativeLogged 'git' @('pull', '--rebase', 'origin', 'main') 'Cannot synchronize before collection.'
         } catch {
             Invoke-NativeLogged 'git' @('rebase', '--abort') '' -AllowFailure
             throw 'Cannot synchronize before collection; retained the existing local commits.'
         }
-        if ((Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash -ne $scriptHash) {
+        if (-not $loadedScript.Equals([System.IO.File]::ReadAllText($PSCommandPath))) {
             if ($Reloaded) { throw 'Publisher changed again after reload; retry with the current version.' }
             # PowerShell has already parsed this file; load an updated publisher in a new process once.
             $reloadArguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $PSCommandPath, '-Publish', '-Reloaded')
@@ -120,7 +121,7 @@ try {
         $commitMessage = 'chore: refresh Codex activity and plan timeline [skip ci]'
     } else {
         $collectors = @(
-            @{ Script = 'profile_stats.py'; Arguments = @('collect', '--codex-only'); Assets = @('data/ai-usage.json', 'data/badges/codex-tokens.json', 'data/badges/codex-time.json', 'data/badges/updated.json', 'assets/ai-usage.png', 'assets/codex-overview.svg') },
+            @{ Script = 'profile_stats.py'; Arguments = @('collect', '--codex-only', '--retain-codex-history'); Assets = @('data/ai-usage.json', 'data/badges/codex-tokens.json', 'data/badges/codex-time.json', 'data/badges/updated.json', 'assets/ai-usage.png', 'assets/codex-overview.svg') },
             @{ Script = 'codex_activity.py'; Arguments = @(); Assets = @('assets/codex-activity-daily.svg', 'assets/codex-activity-weekly.svg', 'assets/codex-activity-cumulative.svg') }
         )
         $commitMessage = 'chore: refresh Codex usage and account activity [skip ci]'

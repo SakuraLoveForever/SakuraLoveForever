@@ -389,6 +389,29 @@ class ProfileReadmeTests(unittest.TestCase):
             self.assertNotIn(source, self.readme)
         self.assertLess(match.end(), self.readme.index("## AI 使用记录"))
 
+    def test_scheduled_sources_still_publish_the_components_used_by_the_profile(self):
+        workflows = ROOT / ".github/workflows"
+        # A successful build of metrics.all.svg alone cannot update the standalone wall.
+        sources = {
+            "metrics.yml": ("metrics.plugin.people.followers.svg",
+                            "filename: metrics.plugin.people.followers.svg", "plugin_people_types: followers"),
+            "stars.yml": ("metrics.plugin.stars.svg", "filename: metrics.plugin.stars.svg"),
+            "snake.yml": ("github-contribution-grid-snake-dark.svg", "target_branch: output",
+                          "dist/github-contribution-grid-snake.svg", "dist/github-contribution-grid-snake-dark.svg"),
+            "profile-3d.yml": ("profile-3d-contrib/profile-night-rainbow.svg", "git add -- profile-3d-contrib"),
+            "codeforces.yml": ("assets/codeforces.svg", "python scripts/codeforces_badge.py",
+                               "git add -- assets/codeforces.svg"),
+            "Waka Readme.yml": ("<!--START_SECTION:waka-->", "anmol098/waka-readme-stats@",
+                                "secrets.WAKATIME_API_KEY", "secrets.GH_TOKEN"),
+        }
+        for name, (component, *settings) in sources.items():
+            with self.subTest(workflow=name):
+                workflow = (workflows / name).read_text(encoding="utf-8")
+                self.assertRegex(workflow, r"(?m)^ +schedule:.*\n(?: +#.*\n)* +- cron:")
+                self.assertIn(component, self.readme)
+                for setting in settings:
+                    self.assertIn(setting, workflow)
+
     def test_waka_bot_can_replace_its_unique_section_without_breaking_containers(self):
         self.assertEqual(self.readme.count("<!--START_SECTION:waka-->"), 1)
         self.assertEqual(self.readme.count("<!--END_SECTION:waka-->"), 1)

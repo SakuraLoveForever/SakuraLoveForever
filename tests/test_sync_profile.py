@@ -80,7 +80,7 @@ class PublishTests(unittest.TestCase):
                 import sys
                 from pathlib import Path
 
-                assert sys.argv[1:] == ["collect", "--codex-only"], sys.argv
+                assert sys.argv[1:] == ["collect", "--codex-only", "--retain-codex-history"], sys.argv
                 root = Path(__file__).resolve().parents[1]
                 badges = root / "data/badges"
                 badges.mkdir(parents=True)
@@ -161,7 +161,7 @@ class PublishTests(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text('old')
             for kind, filename in [('profile', 'profile_stats.py'), ('activity', 'codex_activity.py')]:
-                arguments = ['collect', '--codex-only'] if kind == 'profile' else []
+                arguments = ['collect', '--codex-only', '--retain-codex-history'] if kind == 'profile' else []
                 (scripts / filename).write_text(textwrap.dedent(f'''\
                     import os
                     import subprocess

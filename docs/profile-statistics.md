@@ -1,10 +1,26 @@
 # GitHub 主页统计
 
+## 主页自动更新一览
+
+| 主页内容 | 更新来源 | 触发方式 |
+| --- | --- | --- |
+| WakaTime 累计时长、Profile Views | WakaTime 和 Komarev 的动态徽章 | 图片服务按请求返回，受服务和 GitHub 图片缓存影响 |
+| WakaTime 周报 | `Waka Readme.yml` | 每天北京时间 02:30 计划运行，只替换 README 的 waka 标记区 |
+| 贡献蛇 | `snake.yml` | 每日及推送到 main 时，发布到 output 分支 |
+| 3D 贡献图 | `profile-3d.yml` | 每 6 小时生成并给原图加循环播放 |
+| 最近 Star、关注者 | `stars.yml`、`metrics.yml` | 分别每 15 分钟、每天计划运行 |
+| Codeforces 最高评级 | `codeforces.yml` | 每天用官方 API 查询，数字未变时无需新提交 |
+| GitHub 四张统计卡 | github-stats-extended、streak-stats、stats-cards | 由各服务读取 GitHub 数据并管理缓存 |
+| Codex 本机用量、账号活动 | Windows 的 `SakuraLoveForever-ProfileStats` | 每小时分别采集和发布 |
+| Codex 套餐时间线、账号活动 | Windows 的 `SakuraLoveForever-CodexActivity` | 每天北京时间 00:00 汇总，失败后每 10 分钟重试，最多 3 次 |
+
+GitHub Actions 按 UTC 调度，实际启动可能延后。排查时先看最近一次运行及各步骤的结果，再看发布的文件内容。没有数据变化时任务可以成功而不产生提交。首页的手记和社交入口是固定文案与个人链接。AI 区只展示 Codex 用量和日志观测到的套餐，不采集或公开剩余额度。
+
 ## 使用现成项目
 
 - [Tokscale](https://github.com/junhoyeo/tokscale)：固定使用 4.20.0 原生解析器统计 Codex 与 DeepSeek Harness 的 token/会话活跃时长。assets/ai-usage.png 直接由 wrapped --clients 命令生成，未另做图表设计。
 - [Shields.io](https://shields.io/badges/endpoint-badge)：读取 data/badges/*.json，采用现成徽章样式展示各工具累计 token 和会话活跃时长。额外的输入、输出、缓存分项端点也已生成，可直接引用。
-- [lowlighter/metrics](https://github.com/lowlighter/metrics)：失效的外部 Activity Graph 模块改用仓库已有贡献日历 metrics.plugin.calendar.full.svg，继续由已有 metrics.yml 工作流更新，未另写活动图渲染器。
+- [lowlighter/metrics](https://github.com/lowlighter/metrics) 生成最近 Star 与关注者墙。主页不展示独立的多年贡献日历和语言明细图。
 
 Token 解析、会话计时继续复用固定版本 Tokscale 与现有 DSH 采集器，不重新实现。`scripts/profile_stats.py` 负责采集编排、校验和历史下降保护；新增的本机 Codex 总览仅从已公开汇总绘制，不读取私人对话。Tokscale 原生年度图保留原样。
 
@@ -22,7 +38,7 @@ Codex 账号接口 → codex_activity.py → profile_render.account_activity →
 - `profile_io.py`：时区、非负整数校验、原子文本写入与时长格式，共用基础能力，不依赖任何采集器。
 - `profile_render.py`：纯数据到 SVG 的视图层。无网络、日志扫描、文件写入或系统时钟依赖；使用设计系统中的静态深色卡面和可访问标题说明。
 - `profile_stats.py`、`codex_activity.py`、`codex_plans.py`：保留现有命令入口，分别负责独立来源的读取、校验和落盘；不把多个来源相加。
-- `sync-profile.ps1`：只发布各采集器明确列出的产物。每小时任务分别刷新本机 Codex 徽章、总览、原生年度 PNG 和账号活动三图；每日任务继续刷新账号活动与套餐时间线。单个来源失败会恢复其调用前产物，仍发布另一来源的成功结果，并返回失败供后续重试。
+- `sync-profile.ps1` 只发布各采集器明确列出的产物。每小时刷新本机 Codex 徽章、总览和账号活动三图，完整扫描成功时也刷新原生年度 PNG。每天刷新账号活动与套餐时间线。单个来源失败会恢复其调用前产物，仍发布另一来源的成功结果，并返回失败供后续重试。
 
 `assets/codex-overview.svg` 的大数字是本机 Codex 日志累计 Token 和会话活跃时长；右侧柱图取快照日期向前 **30 个北京时间自然日**，包含快照当日，不等同于 30 个有记录的日期。缺少日期以零绘制，悬停柱查看日期及准确数值。Token 含缓存，与账号接口、DSH、Bailian 及 OpenAI API 徽章口径不同，不合并。空历史如实显示零值；旧快照不会伪装成今天的数据。
 
@@ -35,13 +51,13 @@ python -m unittest discover -s tests -v
 
 `render` 仅重生成保存快照对应的徽章及本机总览，不读取账号或套餐数据。CI 在 Python 3.14 下执行测试与离线重渲染，并检查 `data/badges` 和 `assets/codex-overview.svg` 一致；CI 没有写权限。账号三图由每小时及每日任务采集时渲染，未额外公开账号原始快照。运行环境无新增依赖，现有 CLI、GitHub 原生 Markdown 和 Python 标准库继续复用；自绘仅限缺失的本机总览及已有账号图的统一排版。
 
-此目录用于开发。升级不会自动改变独立发布副本、Windows 计划任务或远端；通过审核后再单独部署到发布副本，才会影响线上主页及后续自动生成的样式。
+开发目录和定时任务的发布副本彼此独立。任务在采集前同步远端 main，若发布脚本本身更新，会重新加载脚本。修改本地工作区不会直接改变定时任务。
 
 ## 历史覆盖范围
 
 首次扫描遗漏了 DeepSeek 桌面端的独立目录，现已补充给 Tokscale 的 scanner.extraScanPaths.dsh：
 
-- Codex：默认用户目录 .codex/sessions 和 .codex/archived_sessions。现存可统计记录从 **2026-08-20** 开始。
+- Codex 默认读取用户目录下的 `.codex/sessions` 和 `.codex/archived_sessions`。已发布的历史从 **2026-08-20** 开始，本机可重新扫描到的日期随日志保留情况变化。
 - PackyCode：自动补扫同一用户的 .codex-packy/sessions、.codex-packy/archived_sessions，以及当前 CODEX_HOME 下存在的会话目录。token 与会话活跃时长合并到 Codex 统计，定时任务不依赖 PackyCode 启动器的环境变量；重复日志交给 Tokscale 去重。
 - DeepSeek Harness CLI：.dsh/sessions。
 - DeepSeek Harness 桌面端：%APPDATA%/dsh-desktop/harness/sessions，并探测 %APPDATA%/@deepseek-ai/dsh-desktop/harness/sessions。合并后现存可统计记录从 **2026-09-10** 开始。
@@ -57,7 +73,7 @@ python -m unittest discover -s tests -v
 - 活跃时长按会话累计，默认排除超过 3 分钟的空闲间隔。并行会话可能重叠，因此它不是人工工作小时数，也不能与 WakaTime 时间直接相加。
 - 原生 Wrapped 的 Cost 是按模型定价推算的 API 等价费用，可能有未覆盖的模型或价目差异，**不是实际账单或订阅扣费**。年度图展示当前年份，徽章与 JSON 包含全部可用历史。
 - data/ai-usage.json 只保存按工具、日期汇总的数值，不包含提示词、回复、目录、会话 ID 或凭证。原生 Wrapped 会显示模型名称。Tokscale 临时 JSON 导出在读取后删除；不调用 login、submit 或订阅额度接口。
-- 历史 token 或每日活跃时长下降会使采集报错并保留旧结果。先恢复日志；只有人工核对过的修正才使用 --allow-decrease。
+- 手动采集默认严格检查历史，历史 Token 或每日活跃时长下降时保留旧结果。定时任务的日志缺失处理见下文。只有人工核对过的修正才使用 `--allow-decrease`。
 - WakaTime 的编辑器统计保留，旧 Code Time、AI Code Time 和周 AI 区块已禁用，避免与本地工具统计混淆。
 - PackyCode 的独立 Codex 配置也启用了 codex-cli-wakatime 插件，共用 ~/.wakatime.cfg 的账号。WakaTime 记录为 Codex 的 AI Coding 活动；本仓库的 Codex token/时间徽章由上述本地日志扫描生成，不能用 WakaTime 插件是否安装来判断徽章是否包含 PackyCode。
 
@@ -95,7 +111,13 @@ try {
 
 ## 持续自动同步
 
-采用 **Windows 任务计划程序，每小时一次**。每小时任务分别执行 `collect --codex-only` 和账号活动采集，从本机 Codex 日志更新 token、使用时长、年度图与总览，并刷新账号每日、每周、累计三图。DeepSeek Harness 与百炼沿用已发布汇总，手动执行 `collect` 可采集全部工具。采集日期固定使用 Asia/Shanghai。电脑开机且用户登录时运行，错过的执行在恢复后补跑。每次运行都会读取本机仍保留的全部受支持 Codex 历史日志，补入两次运行之间的用量。发布时先检查干净的 `main` 并同步远端代码；发布脚本自身更新时释放锁，以新进程重新加载一次。然后独立采集两个来源，失败来源恢复调用前产物，成功来源照常提交；推送前再次同步并发远端更新。初始同步失败时不采集，推送失败时保留本地提交，下次运行重试。
+Windows 任务计划程序每小时执行 `collect --codex-only --retain-codex-history` 和账号活动采集。日期按 Asia/Shanghai 计算。电脑开机且用户登录时运行，错过的执行在恢复后补跑。DeepSeek Harness 与百炼沿用已发布汇总。发布前后同步远端更新，推送失败时保留本地提交，下次重试。
+
+### Codex 本机日志不完整时
+
+定时任务先核对已发布的 Tokscale 版本、时区、快照日期、每日分项和时长。日志轮转或部分历史无法读取后，保留原有整日记录。只有上一次快照日及之后、各分项和时长均未下降的有效新数据可以更新。按日期替换或新增，不将同一天的新旧总数相加。空扫描、来源不符或冲突数据不能覆盖已有总览。
+
+在 `tools.codex.history_retention` 中，`retained_dates` 记录沿用旧值的受影响日期，`latest_complete_snapshot_at` 标明会话数和并发峰值对应的最后完整快照。缺少完整日志时保留原年度 PNG。已进入历史保留模式且最近有效日没有变化时，重复执行不推进时间戳。完整记录恢复并通过校验后，自动恢复全量统计。已丢失且从未成功发布的用量无法从汇总中还原。
 
 ```powershell
 # 安装或更新每小时任务（普通用户权限，隐藏运行）。
