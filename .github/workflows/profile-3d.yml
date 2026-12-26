@@ -31,6 +31,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
+      - name: Add smooth replay to the rainbow chart
+        continue-on-error: true
+        run: python3 scripts/loop_profile_3d.py
       - name: Commit & Push
         run: |
           git config user.name github-actions
