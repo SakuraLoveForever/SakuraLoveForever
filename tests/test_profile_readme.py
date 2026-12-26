@@ -87,8 +87,10 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertEqual(images.count("metrics.plugin.calendar.full.svg"), 1)
 
     def test_core_chart_order_and_links(self):
-        expected = ["assets/codex-overview.svg", "assets/codex-plan-timeline.svg",
-                    "assets/codex-activity-daily.svg"]
+        expected = ["## GitHub 日常", "profile-3d-contrib/profile-night-rainbow.svg",
+                    "metrics.plugin.stars.svg", "</details>", "## AI 使用记录",
+                    "assets/codex-overview.svg", "assets/codex-plan-timeline.svg",
+                    "assets/codex-activity-daily.svg", "metrics.plugin.people.followers.svg"]
         locations = [self.readme.index(source) for source in expected]
         self.assertEqual(locations, sorted(locations))
         self.assertNotIn("套餐时间线来自日志观测", self.readme)
@@ -108,7 +110,7 @@ class ProfileReadmeTests(unittest.TestCase):
                 with self.subTest(link=link):
                     self.assertIn(link[1:], anchors)
         self.assertEqual([link for link in self.html.links if link.startswith("#")],
-                         ["#ai-使用记录", "#github-日常"])
+                         ["#github-日常", "#ai-使用记录"])
         self.assertEqual([link for link in self.html.links if link.startswith("#")],
                          ["#" + anchor for anchor in anchors])
         self.assertNotIn("## 四月记忆", self.readme)
@@ -133,7 +135,7 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertEqual(stack[1][1].get("href"), "https://git.io/typing-svg")
         self.assertEqual([line.strip() for line in params["lines"][0].split(";")], ORIGINAL_LINES)
         self.assertEqual(self.readme.count("readme-typing-svg.demolab.com"), 1)
-        self.assertLess(self.readme.index(src), self.readme.index('href="#ai-使用记录"'))
+        self.assertLess(self.readme.index(src), self.readme.index('href="#github-日常"'))
 
     def test_header_rule_is_static_small_and_uses_the_sakura_palette(self):
         svg = ElementTree.parse(ROOT / "assets/sakura-header-rule.svg").getroot()
@@ -182,7 +184,7 @@ class ProfileReadmeTests(unittest.TestCase):
                     self.assertFalse(any(attr.lower().startswith("on") or attr.endswith("href")
                                          or attr == "style" for attr in node.attrib))
 
-    def test_contribution_snake_is_directly_after_badges_before_ai(self):
+    def test_contribution_snake_is_directly_after_badges_before_github(self):
         snakes = []
         for attrs, stack in self.html.images:
             src = attrs.get("src", "")
@@ -207,9 +209,8 @@ class ProfileReadmeTests(unittest.TestCase):
                                if last_badge_src in match.group())
         snake_start = self.readme.rfind("<div", 0, self.readme.index(snakes[0]))
         self.assertEqual(self.readme[badge_paragraph.end():snake_start].strip(), "")
-        self.assertLess(self.readme.index(snakes[0]), self.readme.index("## AI 使用记录"))
         snake_end = self.readme.index("</div>", self.readme.index(snakes[0])) + len("</div>")
-        self.assertEqual(self.readme[snake_end:self.readme.index("## AI 使用记录")].strip(), "")
+        self.assertTrue(self.readme[snake_end:].lstrip().startswith("## GitHub 日常\n"))
 
     def test_github_images_are_centered_and_only_raw_records_are_collapsed(self):
         expected = ["GitHub 综合统计", "GitHub 连续贡献统计", "GitHub 常用语言",
@@ -393,7 +394,7 @@ class ProfileReadmeTests(unittest.TestCase):
             self.assertNotIn(source, self.readme)
         self.assertNotIn("metrics.plugin.stars.svg", match[2])
         self.assertNotIn("metrics.plugin.people.followers.svg", match[2])
-        self.assertLess(self.readme.index("## AI 使用记录"), self.readme.index("## GitHub 日常"))
+        self.assertLess(match.end(), self.readme.index("## AI 使用记录"))
 
     def test_waka_bot_can_replace_its_unique_section_without_breaking_containers(self):
         self.assertEqual(self.readme.count("<!--START_SECTION:waka-->"), 1)
@@ -405,7 +406,7 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertEqual(before_waka.errors, [])
         self.assertEqual(before_waka.stack, [("details", {})])
         self.assertIn("## GitHub 日常", self.readme[:match.start()])
-        self.assertLess(self.readme.index("## AI 使用记录"), match.start())
+        self.assertLess(match.end(), self.readme.index("## AI 使用记录"))
         self.assertNotRegex(match.group(), r"<(?:details|summary|div|p)\b")
         for content in ("", "\nUpdated stats\n", "\n**真实周报**\n\n```text\nPython 10 hrs\n```\n"):
             replaced = WAKA.sub(lambda _: "<!--START_SECTION:waka-->" + content
@@ -438,7 +439,7 @@ class ProfileReadmeTests(unittest.TestCase):
 
     def test_navigation_follows_typing_without_a_cover(self):
         self.assertNotIn("sakura-cover.svg", self.readme)
-        self.assertRegex(self.readme, r'</picture>\s*</a>\s*</div>\s*<p align="center">\s*<a href="#ai-使用记录">')
+        self.assertRegex(self.readme, r'</picture>\s*</a>\s*</div>\s*<p align="center">\s*<a href="#github-日常">')
 
 
 if __name__ == "__main__":

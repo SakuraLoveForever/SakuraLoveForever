@@ -13,8 +13,8 @@
 </div>
 
 <p align="center">
-  <a href="#ai-使用记录">AI 使用记录</a> ·
-  <a href="#github-日常">GitHub 日常</a>
+  <a href="#github-日常">GitHub 日常</a> ·
+  <a href="#ai-使用记录">AI 使用记录</a>
 </p>
 
 <p align="center">
@@ -33,18 +33,6 @@
     <img alt="github-snake" src="https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/refs/heads/output/github-contribution-grid-snake-dark.svg">
   </picture>
 </div>
-
-## AI 使用记录
-
-**本机日志** · Codex 累计用量、活跃时长与近 30 天趋势。
-
-[![Codex 本机日志总览：累计 Token、活跃时长及近 30 天趋势](assets/codex-overview.svg)](https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/main/assets/codex-overview.svg)
-
-[![Codex 套餐时间线：Plus、Pro 100 与 Pro 200 的日志观测日期](assets/codex-plan-timeline.svg)](https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/main/assets/codex-plan-timeline.svg)
-
-[![Codex 账号每日 Token 活动热力图，打开原图后可悬停查看每日用量](assets/codex-activity-daily.svg)](https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/main/assets/codex-activity-daily.svg)
-
-点击图表打开 SVG 原图，悬停查看每日用量。
 
 ## GitHub 日常
 
@@ -152,6 +140,18 @@ TeX                      1 repo              ⬛⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜�
 <!--END_SECTION:waka-->
 
 </details>
+
+## AI 使用记录
+
+**本机日志** · Codex 累计用量、活跃时长与近 30 天趋势。
+
+[![Codex 本机日志总览：累计 Token、活跃时长及近 30 天趋势](assets/codex-overview.svg)](https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/main/assets/codex-overview.svg)
+
+[![Codex 套餐时间线：Plus、Pro 100 与 Pro 200 的日志观测日期](assets/codex-plan-timeline.svg)](https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/main/assets/codex-plan-timeline.svg)
+
+[![Codex 账号每日 Token 活动热力图，打开原图后可悬停查看每日用量](assets/codex-activity-daily.svg)](https://raw.githubusercontent.com/SakuraLoveForever/SakuraLoveForever/main/assets/codex-activity-daily.svg)
+
+点击图表打开 SVG 原图，悬停查看每日用量。
 
 ---
 
