@@ -365,7 +365,17 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertNotIn("&nbsp;", paragraph)
         self.assertEqual(re.sub(r"<[^>]+>", "", paragraph).strip(), "")
 
-    def test_single_disclosure_contains_all_raw_records_without_extra_ai_groups(self):
+    def test_animated_3d_chart_opens_github_section_above_the_stats_cards(self):
+        source = "profile-3d-contrib/profile-night-rainbow.svg"
+        chart = f"[![GitHub 3D 贡献图：夜间彩色视图]({source})]({source})"
+        section = self.readme.split("## GitHub 日常", 1)[1].lstrip()
+        self.assertTrue(section.startswith(chart))
+        self.assertEqual(self.readme.count(chart), 1)
+        self.assertLess(section.index(chart), section.index("github-stats-extended.vercel.app/api?"))
+        svg = (ROOT / source).read_text(encoding="utf-8")
+        self.assertRegex(svg, r"@keyframes\b|<animate(?:Transform|Motion)?\b")
+
+    def test_single_disclosure_contains_calendar_languages_and_waka_only(self):
         self.assertEqual(self.readme.count("<details>"), 1)
         self.assertEqual(self.readme.count("</details>"), 1)
         self.assertEqual(self.readme.count("<summary>"), 1)
@@ -373,9 +383,9 @@ class ProfileReadmeTests(unittest.TestCase):
                           self.readme, re.S)
         self.assertIsNotNone(match)
         self.assertEqual(match[1],
-                         "展开更多原始记录：3D 贡献地形图 · 活动日历 · WakaTime 周报原文")
-        for source in ("profile-3d-contrib/profile-night-rainbow.svg",
-                       "metrics.plugin.calendar.full.svg", "metrics.languages.svg"):
+                         "展开更多原始记录：活动日历 · 语言统计 · WakaTime 周报原文")
+        self.assertNotIn("profile-3d-contrib/", match[2])
+        for source in ("metrics.plugin.calendar.full.svg", "metrics.languages.svg"):
             self.assertIn(source, match[2])
         self.assertIn(WAKA.search(self.readme).group(), match[2])
         for source in ("assets/codex-activity-weekly.svg", "assets/codex-activity-cumulative.svg",

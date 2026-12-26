@@ -48,6 +48,8 @@
 
 ## GitHub 日常
 
+[![GitHub 3D 贡献图：夜间彩色视图](profile-3d-contrib/profile-night-rainbow.svg)](profile-3d-contrib/profile-night-rainbow.svg)
+
 <p align="center">
   <a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api?username=SakuraLoveForever&theme=tokyonight&hide_border=false&card_width=495&bg_color=131824&border_color=252e42&title_color=f5b7d0&icon_color=7aa2f7&text_color=c9d3e7" alt="GitHub 综合统计" width="48%" align="middle"></a>&nbsp;
   <a href="https://git.io/streak-stats"><img src="https://github-readme-streak-stats.herokuapp.com?user=SakuraLoveForever&theme=tokyonight&hide_border=false&short_numbers=true&background=131824&border=252e42&ring=f5b7d0&fire=e0af68&currStreakNum=edf2fc&sideNums=edf2fc&currStreakLabel=f5b7d0&sideLabels=8b98b1&dates=8b98b1" alt="GitHub 连续贡献统计" width="48%" align="middle"></a>
@@ -62,9 +64,7 @@
 </p>
 
 <details>
-<summary>展开更多原始记录：3D 贡献地形图 · 活动日历 · WakaTime 周报原文</summary>
-
-[![GitHub 3D 贡献图：夜间彩色视图](profile-3d-contrib/profile-night-rainbow.svg)](profile-3d-contrib/profile-night-rainbow.svg)
+<summary>展开更多原始记录：活动日历 · 语言统计 · WakaTime 周报原文</summary>
 
 <p align="center">
   <a href="https://github.com/lowlighter/metrics"><img src="metrics.plugin.calendar.full.svg" alt="GitHub 活动日历，来自 lowlighter/metrics"></a>
