@@ -103,6 +103,90 @@ def compare_days(client, earlier, later):
     return len(old)
 
 
+def retain_codex_history(previous, scanned):
+    """Keep whole published days after log rotation, accepting only proven new usage."""
+    if (type(previous.get("schema_version")) is not int or previous["schema_version"] != 1
+            or previous.get("timezone") != "Asia/Shanghai"
+            or previous.get("source") not in (f"tokscale@{VERSION}", f"tokscale@{VERSION} + DSH logs")):
+        raise ValueError("Cannot retain Codex history from an unverified source or schema")
+    if not isinstance(previous.get("updated_at"), str):
+        raise ValueError("Cannot retain Codex history without a snapshot time")
+    stamp = datetime.fromisoformat(previous["updated_at"])
+    if stamp.tzinfo is None or stamp > datetime.now(SHANGHAI):
+        raise ValueError("Cannot retain Codex history with an invalid snapshot time")
+    cutoff = stamp.astimezone(SHANGHAI).date().isoformat()
+    published = previous["tools"]["codex"]
+    fields = ("tokens", "active_ms", *FIELDS)
+    old = {}
+    for row in published["daily"]:
+        day = date.fromisoformat(row["date"]).isoformat()
+        if day in old or day > cutoff or day != row["date"]:
+            raise ValueError("Invalid published Codex dates")
+        values = {key: number(row[key]) for key in fields}
+        if sum(values[key] for key in FIELDS) != values["tokens"]:
+            raise ValueError("Invalid published Codex token breakdown")
+        old[day] = row
+    if not old or not scanned["daily"]:
+        raise ValueError("Codex history disappeared entirely; no verified update is available")
+    remainder = number(published["active_ms"]) - sum(row["active_ms"] for row in old.values())
+    if abs(remainder) > 1000:
+        raise ValueError("Invalid published Codex active time")
+    for key in ("sessions", "max_concurrent_sessions"):
+        number(published[key])
+    retained = published.get("history_retention")
+    if retained is not None and (not isinstance(retained, dict)
+            or retained.get("policy") != "retain-published-days"
+            or not isinstance(retained.get("latest_complete_snapshot_at"), str)):
+        raise ValueError("Invalid retained Codex history metadata")
+    full_at = retained["latest_complete_snapshot_at"] if retained else previous["updated_at"]
+    full_stamp = datetime.fromisoformat(full_at)
+    if full_stamp.tzinfo is None or full_stamp > stamp:
+        raise ValueError("Invalid retained Codex history metadata")
+    new = {row["date"]: row for row in scanned["daily"]}
+
+    def dominates(current, earlier):
+        return all(current[key] >= earlier[key] for key in fields)
+
+    complete = (all(day in new and dominates(new[day], row) for day, row in old.items())
+                and all(scanned[key] >= published[key] for key in
+                        ("active_ms", "sessions", "max_concurrent_sessions")))
+    if complete:
+        return scanned, False
+
+    merged = dict(old)
+    advanced = False
+    for day, row in sorted(new.items()):
+        # Older incomplete scans cannot prove that they contain a whole published day.
+        if day < cutoff:
+            continue
+        earlier = old.get(day)
+        if earlier is not None:
+            differences = [row[key] - earlier[key] for key in fields]
+            if any(value < 0 for value in differences):
+                if any(value > 0 for value in differences):
+                    raise ValueError(f"Conflicting Codex daily totals on {day}; retained history was not changed")
+                continue
+            if not any(differences):
+                continue
+        elif not row["tokens"] and not row["active_ms"]:
+            continue
+        merged[day] = row
+        advanced = True
+    if not advanced:
+        last_active = max((day for day, row in old.items() if row["tokens"] or row["active_ms"]), default=None)
+        if retained and last_active and new.get(last_active) == old[last_active]:
+            return None, True
+        raise ValueError("Codex logs are incomplete and contain no verified new usage; kept the published snapshot")
+    result = {**published, "daily": [merged[day] for day in sorted(merged)],
+              "active_ms": sum(row["active_ms"] for row in merged.values()) + remainder}
+    result["history_retention"] = {
+        "policy": "retain-published-days",
+        "retained_dates": [day for day in sorted(old) if merged[day] == old[day] and new.get(day) != old[day]],
+        "latest_complete_snapshot_at": full_at,
+    }
+    return result, True
+
+
 def badge_values(tool):
     counts = {key: sum(row[key] for row in tool["daily"]) for key in FIELDS}
     values = {
@@ -197,6 +281,9 @@ def configure_scan_paths(settings, home, roaming, codex_home=None):
 
 
 def build_snapshot(args):
+    retain_history = getattr(args, "retain_codex_history", False)
+    if retain_history and (not args.codex_only or args.allow_decrease):
+        raise ValueError("--retain-codex-history requires --codex-only and cannot use --allow-decrease")
     config = Path(os.environ.get("LOCALAPPDATA", str(Path.home() / ".local/share"))) / "SakuraLoveForever/usage-config"
     environment = dict(os.environ, TOKSCALE_CONFIG_DIR=str(config), TZ="Asia/Shanghai", NO_COLOR="1")
     npx = shutil.which("npx.cmd" if os.name == "nt" else "npx")
@@ -240,6 +327,15 @@ def build_snapshot(args):
             if not args.codex_only:
                 run(["graph", "--client", "dsh", "--output", str(Path(temporary) / "dsh.json"), "--no-spinner"])
         tools = {"codex": normalize(json.loads(codex_path.read_text(encoding="utf-8-sig")), "codex")}
+        partial_history = False
+        if retain_history and not tools["codex"]["daily"]:
+            raise ValueError("Codex history disappeared entirely; no verified update is available")
+        if retain_history and previous_data:
+            codex, partial_history = retain_codex_history(previous_data, tools["codex"])
+            if codex is None:
+                print("Codex scan unchanged; retained history snapshot was not rewritten.")
+                return previous_data
+            tools["codex"] = codex
         extra_tools = {}
         if not args.codex_only:
             dsh = collect_dsh(args, temporary)
@@ -262,7 +358,10 @@ def build_snapshot(args):
         data["source"] = f"tokscale@{VERSION}" + (" + DSH logs" if "dsh" in data["tools"] else "")
         if previous_data and not args.allow_decrease:
             check_history(previous_data, data)
-        if not args.import_dir:
+        if partial_history:
+            print("Codex logs are incomplete; retained published days and session counts. "
+                  "Wrapped image was not replaced.", file=sys.stderr)
+        if not args.import_dir and not partial_history:
             image = Path(temporary) / "ai-usage.png"
             run(["wrapped", "--client", "codex", "--clients", "--year",
                  str(datetime.now(SHANGHAI).year), "--output", str(image), "--no-spinner"])
@@ -297,6 +396,8 @@ def main():
     local.add_argument("--import-dir", type=Path, help="Offline codex.json/dsh.json exports; update aggregate views without Wrapped")
     local.add_argument("--allow-decrease", action="store_true", help="Accept a reviewed historical correction")
     local.add_argument("--codex-only", action="store_true", help="Update Codex from its logs and retain other tools' saved statistics")
+    local.add_argument("--retain-codex-history", action="store_true",
+                       help="Retain verified published Codex days after log rotation; requires --codex-only")
     commands.add_parser("render", help="Refresh badges and the Codex overview from the saved aggregate, offline")
     args = parser.parse_args()
     if args.command == "collect":
