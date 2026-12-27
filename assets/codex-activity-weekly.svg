@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="248" viewBox="0 0 900 248" role="img" aria-labelledby="activity-weekly-title activity-weekly-description">
 <title id="activity-weekly-title">Codex Token 活动 · 每周 Token · 周一开始 · 账号接口</title>
-<desc id="activity-weekly-description">2025-12-22 至 2026-12-27。账号接口统计，非本机日志统计。每日色阶以窗口内最高日用量分级，周图包含最后一个未完成周。窗口内累计 37,953,288,356 Token · 账号累计 37,953,288,356。</desc>
+<desc id="activity-weekly-description">2025-12-29 至 2026-12-28。账号接口统计，非本机日志统计。每日色阶以窗口内最高日用量分级，周图包含最后一个未完成周。窗口内累计 38,132,193,981 Token · 账号累计 38,132,193,981。</desc>
 <defs>
 <linearGradient id="activity-weekly-surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#141A27"/><stop offset="1" stop-color="#0E131E"/></linearGradient>
 </defs>
@@ -12,75 +12,75 @@
 <rect x="716" y="27" width="156" height="28" rx="14.0" fill="#131824" stroke="#252E42"/>
 <circle cx="731" cy="41.0" r="3" fill="#73DACA"/>
 <text x="800.0" y="45.0" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">数据源：账号接口</text>
-<text x="69.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">1月</text>
-<text x="131.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">2月</text>
-<text x="193.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">3月</text>
-<text x="270.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">4月</text>
-<text x="332.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">5月</text>
-<text x="410.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">6月</text>
-<text x="472.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">7月</text>
-<text x="534.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">8月</text>
-<text x="611.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">9月</text>
-<text x="673.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">10月</text>
-<text x="735.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">11月</text>
-<text x="813.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">12月</text>
+<text x="53.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">1月</text>
+<text x="115.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">2月</text>
+<text x="177.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">3月</text>
+<text x="255.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">4月</text>
+<text x="317.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">5月</text>
+<text x="394.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">6月</text>
+<text x="456.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">7月</text>
+<text x="518.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">8月</text>
+<text x="596.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">9月</text>
+<text x="658.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">10月</text>
+<text x="720.0" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">11月</text>
+<text x="797.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">12月</text>
 <path d="M 53.5 136 H 872" stroke="#252E42" stroke-dasharray="3 5"/>
 <path d="M 53.5 175 H 872" stroke="#252E42" stroke-dasharray="3 5"/>
 <path d="M 53.5 214 H 872" stroke="#252E42"/>
-<rect x="53.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2025-12-22 · 0</title></rect>
-<rect x="69.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2025-12-29 · 0</title></rect>
-<rect x="84.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-01-05 · 0</title></rect>
-<rect x="100.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-01-12 · 0</title></rect>
-<rect x="115.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-01-19 · 0</title></rect>
-<rect x="131.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-01-26 · 0</title></rect>
-<rect x="146.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-02-02 · 0</title></rect>
-<rect x="162.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-02-09 · 0</title></rect>
-<rect x="177.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-02-16 · 0</title></rect>
-<rect x="193.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-02-23 · 0</title></rect>
-<rect x="208.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-03-02 · 0</title></rect>
-<rect x="224.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-03-09 · 0</title></rect>
-<rect x="239.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-03-16 · 0</title></rect>
-<rect x="255.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-03-23 · 0</title></rect>
-<rect x="270.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-03-30 · 0</title></rect>
-<rect x="286.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-04-06 · 0</title></rect>
-<rect x="301.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-04-13 · 0</title></rect>
-<rect x="317.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-04-20 · 0</title></rect>
-<rect x="332.5" y="212" width="12.5" height="2" rx="3" fill="#BB9AF7"><title>2026-04-27 · 55,181,801</title></rect>
-<rect x="348.0" y="211.98" width="12.5" height="2.02" rx="3" fill="#BB9AF7"><title>2026-05-04 · 183,655,597</title></rect>
-<rect x="363.5" y="212" width="12.5" height="2" rx="3" fill="#BB9AF7"><title>2026-05-11 · 49,194,473</title></rect>
-<rect x="379.0" y="212" width="12.5" height="2" rx="3" fill="#BB9AF7"><title>2026-05-18 · 134,621,868</title></rect>
-<rect x="394.5" y="212" width="12.5" height="2" rx="3" fill="#BB9AF7"><title>2026-05-25 · 47,709,422</title></rect>
-<rect x="410.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-06-01 · 0</title></rect>
-<rect x="425.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-06-08 · 0</title></rect>
-<rect x="441.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-06-15 · 0</title></rect>
-<rect x="456.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-06-22 · 0</title></rect>
-<rect x="472.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-06-29 · 0</title></rect>
-<rect x="487.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-07-06 · 0</title></rect>
-<rect x="503.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-07-13 · 0</title></rect>
-<rect x="518.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-07-20 · 0</title></rect>
-<rect x="534.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-07-27 · 0</title></rect>
-<rect x="549.5" y="209.08" width="12.5" height="4.92" rx="3" fill="#BB9AF7"><title>2026-08-03 · 447,197,476</title></rect>
-<rect x="565.0" y="210.26" width="12.5" height="3.74" rx="3" fill="#BB9AF7"><title>2026-08-10 · 339,980,116</title></rect>
-<rect x="580.5" y="207.52" width="12.5" height="6.48" rx="3" fill="#BB9AF7"><title>2026-08-17 · 588,434,426</title></rect>
-<rect x="596.0" y="212" width="12.5" height="2" rx="3" fill="#BB9AF7"><title>2026-08-24 · 141,537,141</title></rect>
-<rect x="611.5" y="208.52" width="12.5" height="5.48" rx="3" fill="#BB9AF7"><title>2026-08-31 · 497,602,837</title></rect>
-<rect x="627.0" y="212" width="12.5" height="2" rx="3" fill="#BB9AF7"><title>2026-09-07 · 91,727,954</title></rect>
-<rect x="642.5" y="211.75" width="12.5" height="2.25" rx="3" fill="#BB9AF7"><title>2026-09-14 · 203,946,531</title></rect>
-<rect x="658.0" y="211.79" width="12.5" height="2.21" rx="3" fill="#BB9AF7"><title>2026-09-21 · 200,777,183</title></rect>
-<rect x="673.5" y="211.6" width="12.5" height="2.4" rx="3" fill="#BB9AF7"><title>2026-09-28 · 218,390,715</title></rect>
-<rect x="689.0" y="208.69" width="12.5" height="5.31" rx="3" fill="#BB9AF7"><title>2026-10-05 · 482,099,867</title></rect>
-<rect x="704.5" y="208.42" width="12.5" height="5.58" rx="3" fill="#BB9AF7"><title>2026-10-12 · 506,773,975</title></rect>
-<rect x="720.0" y="202.97" width="12.5" height="11.03" rx="3" fill="#BB9AF7"><title>2026-10-19 · 1,001,505,829</title></rect>
-<rect x="735.5" y="205.53" width="12.5" height="8.47" rx="3" fill="#BB9AF7"><title>2026-10-26 · 769,277,638</title></rect>
-<rect x="751.0" y="171.64" width="12.5" height="42.36" rx="3" fill="#BB9AF7"><title>2026-11-02 · 3,847,471,719</title></rect>
-<rect x="766.5" y="110.0" width="12.5" height="104.0" rx="3" fill="#BB9AF7"><title>2026-11-09 · 9,446,951,336</title></rect>
-<rect x="782.0" y="180.12" width="12.5" height="33.88" rx="3" fill="#BB9AF7"><title>2026-11-16 · 3,077,614,411</title></rect>
-<rect x="797.5" y="161.48" width="12.5" height="52.52" rx="3" fill="#BB9AF7"><title>2026-11-23 · 4,770,258,731</title></rect>
-<rect x="813.0" y="180.84" width="12.5" height="33.16" rx="3" fill="#BB9AF7"><title>2026-11-30 · 3,012,010,987</title></rect>
-<rect x="828.5" y="186.88" width="12.5" height="27.12" rx="3" fill="#BB9AF7"><title>2026-12-07 · 2,463,149,968</title></rect>
-<rect x="844.0" y="180.34" width="12.5" height="33.66" rx="3" fill="#BB9AF7"><title>2026-12-14 · 3,057,827,621</title></rect>
-<rect x="859.5" y="188.48" width="12.5" height="25.52" rx="3" fill="#BB9AF7"><title>2026-12-21 · 2,318,388,734</title></rect>
-<text x="28" y="235" fill="#8B98B1" font-size="11" text-anchor="start" font-weight="400" letter-spacing="0">2025-12-22 — 2026-12-27</text>
+<rect x="53.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2025-12-29 · 0</title></rect>
+<rect x="69.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-01-05 · 0</title></rect>
+<rect x="84.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-01-12 · 0</title></rect>
+<rect x="100.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-01-19 · 0</title></rect>
+<rect x="115.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-01-26 · 0</title></rect>
+<rect x="131.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-02-02 · 0</title></rect>
+<rect x="146.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-02-09 · 0</title></rect>
+<rect x="162.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-02-16 · 0</title></rect>
+<rect x="177.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-02-23 · 0</title></rect>
+<rect x="193.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-03-02 · 0</title></rect>
+<rect x="208.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-03-09 · 0</title></rect>
+<rect x="224.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-03-16 · 0</title></rect>
+<rect x="239.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-03-23 · 0</title></rect>
+<rect x="255.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-03-30 · 0</title></rect>
+<rect x="270.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-04-06 · 0</title></rect>
+<rect x="286.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-04-13 · 0</title></rect>
+<rect x="301.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-04-20 · 0</title></rect>
+<rect x="317.0" y="212" width="12.5" height="2" rx="3" fill="#BB9AF7"><title>2026-04-27 · 55,181,801</title></rect>
+<rect x="332.5" y="211.98" width="12.5" height="2.02" rx="3" fill="#BB9AF7"><title>2026-05-04 · 183,655,597</title></rect>
+<rect x="348.0" y="212" width="12.5" height="2" rx="3" fill="#BB9AF7"><title>2026-05-11 · 49,194,473</title></rect>
+<rect x="363.5" y="212" width="12.5" height="2" rx="3" fill="#BB9AF7"><title>2026-05-18 · 134,621,868</title></rect>
+<rect x="379.0" y="212" width="12.5" height="2" rx="3" fill="#BB9AF7"><title>2026-05-25 · 47,709,422</title></rect>
+<rect x="394.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-06-01 · 0</title></rect>
+<rect x="410.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-06-08 · 0</title></rect>
+<rect x="425.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-06-15 · 0</title></rect>
+<rect x="441.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-06-22 · 0</title></rect>
+<rect x="456.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-06-29 · 0</title></rect>
+<rect x="472.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-07-06 · 0</title></rect>
+<rect x="487.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-07-13 · 0</title></rect>
+<rect x="503.0" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-07-20 · 0</title></rect>
+<rect x="518.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-07-27 · 0</title></rect>
+<rect x="534.0" y="209.08" width="12.5" height="4.92" rx="3" fill="#BB9AF7"><title>2026-08-03 · 447,197,476</title></rect>
+<rect x="549.5" y="210.26" width="12.5" height="3.74" rx="3" fill="#BB9AF7"><title>2026-08-10 · 339,980,116</title></rect>
+<rect x="565.0" y="207.52" width="12.5" height="6.48" rx="3" fill="#BB9AF7"><title>2026-08-17 · 588,434,426</title></rect>
+<rect x="580.5" y="212" width="12.5" height="2" rx="3" fill="#BB9AF7"><title>2026-08-24 · 141,537,141</title></rect>
+<rect x="596.0" y="208.52" width="12.5" height="5.48" rx="3" fill="#BB9AF7"><title>2026-08-31 · 497,602,837</title></rect>
+<rect x="611.5" y="212" width="12.5" height="2" rx="3" fill="#BB9AF7"><title>2026-09-07 · 91,727,954</title></rect>
+<rect x="627.0" y="211.75" width="12.5" height="2.25" rx="3" fill="#BB9AF7"><title>2026-09-14 · 203,946,531</title></rect>
+<rect x="642.5" y="211.79" width="12.5" height="2.21" rx="3" fill="#BB9AF7"><title>2026-09-21 · 200,777,183</title></rect>
+<rect x="658.0" y="211.6" width="12.5" height="2.4" rx="3" fill="#BB9AF7"><title>2026-09-28 · 218,390,715</title></rect>
+<rect x="673.5" y="208.69" width="12.5" height="5.31" rx="3" fill="#BB9AF7"><title>2026-10-05 · 482,099,867</title></rect>
+<rect x="689.0" y="208.42" width="12.5" height="5.58" rx="3" fill="#BB9AF7"><title>2026-10-12 · 506,773,975</title></rect>
+<rect x="704.5" y="202.97" width="12.5" height="11.03" rx="3" fill="#BB9AF7"><title>2026-10-19 · 1,001,505,829</title></rect>
+<rect x="720.0" y="205.53" width="12.5" height="8.47" rx="3" fill="#BB9AF7"><title>2026-10-26 · 769,277,638</title></rect>
+<rect x="735.5" y="171.64" width="12.5" height="42.36" rx="3" fill="#BB9AF7"><title>2026-11-02 · 3,847,471,719</title></rect>
+<rect x="751.0" y="110.0" width="12.5" height="104.0" rx="3" fill="#BB9AF7"><title>2026-11-09 · 9,446,951,336</title></rect>
+<rect x="766.5" y="180.12" width="12.5" height="33.88" rx="3" fill="#BB9AF7"><title>2026-11-16 · 3,077,614,411</title></rect>
+<rect x="782.0" y="161.48" width="12.5" height="52.52" rx="3" fill="#BB9AF7"><title>2026-11-23 · 4,770,258,731</title></rect>
+<rect x="797.5" y="180.84" width="12.5" height="33.16" rx="3" fill="#BB9AF7"><title>2026-11-30 · 3,012,010,987</title></rect>
+<rect x="813.0" y="186.88" width="12.5" height="27.12" rx="3" fill="#BB9AF7"><title>2026-12-07 · 2,463,149,968</title></rect>
+<rect x="828.5" y="180.34" width="12.5" height="33.66" rx="3" fill="#BB9AF7"><title>2026-12-14 · 3,057,827,621</title></rect>
+<rect x="844.0" y="186.51" width="12.5" height="27.49" rx="3" fill="#BB9AF7"><title>2026-12-21 · 2,497,294,359</title></rect>
+<rect x="859.5" y="212" width="12.5" height="2" rx="3" fill="#1C2334"><title>2026-12-28 · 0</title></rect>
+<text x="28" y="235" fill="#8B98B1" font-size="11" text-anchor="start" font-weight="400" letter-spacing="0">2025-12-29 — 2026-12-28</text>
 <text x="872" y="235" fill="#8B98B1" font-size="11" text-anchor="end" font-weight="400" letter-spacing="0">周一开始 · 包含最后一个未完成周</text>
 </g>
 </svg>
