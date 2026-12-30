@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="248" viewBox="0 0 900 248" role="img" aria-labelledby="activity-cumulative-title activity-cumulative-description">
-<title id="activity-cumulative-title">Codex Token 活动 · 累计 Token · 窗口内累计 40,440,505,899 · 账号累计 40,440,505,899</title>
-<desc id="activity-cumulative-description">2025-12-29 至 2026-12-30。账号接口统计，非本机日志统计。每日色阶以窗口内最高日用量分级，周图包含最后一个未完成周。窗口内累计 40,440,505,899 Token · 账号累计 40,440,505,899。</desc>
+<title id="activity-cumulative-title">Codex Token 活动 · 累计 Token · 窗口内累计 40,530,303,194 · 账号累计 40,530,303,194</title>
+<desc id="activity-cumulative-description">2025-12-29 至 2026-12-30。账号接口统计，非本机日志统计。每日色阶以窗口内最高日用量分级，周图包含最后一个未完成周。窗口内累计 40,530,303,194 Token · 账号累计 40,530,303,194。</desc>
 <defs>
 <linearGradient id="activity-cumulative-surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#141A27"/><stop offset="1" stop-color="#0E131E"/></linearGradient>
 </defs>
@@ -12,7 +12,7 @@
 <rect x="716" y="27" width="156" height="28" rx="14.0" fill="#131824" stroke="#252E42"/>
 <circle cx="731" cy="41.0" r="3" fill="#73DACA"/>
 <text x="800.0" y="45.0" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">数据源：账号接口</text>
-<text x="28" y="78" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">窗口内累计 40,440,505,899 · 账号累计 40,440,505,899</text>
+<text x="28" y="78" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">窗口内累计 40,530,303,194 · 账号累计 40,530,303,194</text>
 <text x="53.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">1月</text>
 <text x="115.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">2月</text>
 <text x="177.5" y="98" fill="#8B98B1" font-size="12" text-anchor="start" font-weight="400" letter-spacing="0">3月</text>
@@ -28,7 +28,7 @@
 <path d="M 53.5 136 H 872" stroke="#252E42" stroke-dasharray="3 5"/>
 <path d="M 53.5 175 H 872" stroke="#252E42" stroke-dasharray="3 5"/>
 <path d="M 53.5 214 H 872" stroke="#252E42"/>
-<polyline points="59.75,214.0 75.25,214.0 90.75,214.0 106.25,214.0 121.75,214.0 137.25,214.0 152.75,214.0 168.25,214.0 183.75,214.0 199.25,214.0 214.75,214.0 230.25,214.0 245.75,214.0 261.25,214.0 276.75,214.0 292.25,214.0 307.75,214.0 323.25,213.86 338.75,213.39 354.25,213.26 369.75,212.91 385.25,212.79 400.75,212.79 416.25,212.79 431.75,212.79 447.25,212.79 462.75,212.79 478.25,212.79 493.75,212.79 509.25,212.79 524.75,212.79 540.25,211.64 555.75,210.77 571.25,209.25 586.75,208.89 602.25,207.61 617.75,207.37 633.25,206.85 648.75,206.33 664.25,205.77 679.75,204.53 695.25,203.23 710.75,200.65 726.25,198.67 741.75,188.78 757.25,164.48 772.75,156.57 788.25,144.3 803.75,136.56 819.25,130.22 834.75,122.36 850.25,114.53 865.75,110.0" fill="none" stroke="#BB9AF7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="59.75,214.0 75.25,214.0 90.75,214.0 106.25,214.0 121.75,214.0 137.25,214.0 152.75,214.0 168.25,214.0 183.75,214.0 199.25,214.0 214.75,214.0 230.25,214.0 245.75,214.0 261.25,214.0 276.75,214.0 292.25,214.0 307.75,214.0 323.25,213.86 338.75,213.39 354.25,213.26 369.75,212.92 385.25,212.79 400.75,212.79 416.25,212.79 431.75,212.79 447.25,212.79 462.75,212.79 478.25,212.79 493.75,212.79 509.25,212.79 524.75,212.79 540.25,211.65 555.75,210.77 571.25,209.26 586.75,208.9 602.25,207.62 617.75,207.39 633.25,206.86 648.75,206.35 664.25,205.79 679.75,204.55 695.25,203.25 710.75,200.68 726.25,198.71 741.75,188.84 757.25,164.59 772.75,156.7 788.25,144.45999999999998 803.75,136.73000000000002 819.25,130.41 834.75,122.56 850.25,114.75 865.75,110.0" fill="none" stroke="#BB9AF7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="28" y="235" fill="#8B98B1" font-size="11" text-anchor="start" font-weight="400" letter-spacing="0">2025-12-29 — 2026-12-30</text>
 <text x="872" y="235" fill="#8B98B1" font-size="11" text-anchor="end" font-weight="400" letter-spacing="0">周一开始 · 包含最后一个未完成周</text>
 </g>
