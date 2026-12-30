@@ -13,49 +13,49 @@
 <text x="28" y="29" fill="#9AA7C0" font-size="10" text-anchor="start" font-weight="600" letter-spacing="1.6">SUBSCRIPTION TIMELINE</text>
 <text x="28" y="56" fill="#EDF2FC" font-size="21" text-anchor="start" font-weight="600" letter-spacing="0">Codex 套餐时间线</text>
 <rect x="550" y="27" width="322" height="28" rx="14.0" fill="#131824" stroke="#252E42"/>
-<text x="711.0" y="45.0" fill="#9AA7C0" font-size="10.918" text-anchor="middle" font-weight="400" letter-spacing="0">2026-08-20 — 2026-12-29 · 132 天 · 北京时间</text>
+<text x="711.0" y="45.0" fill="#9AA7C0" font-size="10.918" text-anchor="middle" font-weight="400" letter-spacing="0">2026-08-20 — 2026-12-31 · 134 天 · 北京时间</text>
 <rect x="28" y="92" width="844" height="16" rx="8" fill="#0B0F18" stroke="#252E42"/>
-<rect x="28.0000" y="94.5" width="492.3333" height="11" rx="5.5" fill="url(#plan-plus)"><title>Plus · 2026-08-20 — 2026-11-04</title></rect>
-<path d="M 520.33 100 H 533.12" fill="none" stroke="#8B98B1" stroke-width="2" stroke-dasharray="2 4"><title>缺记录 · 2026-11-05 — 2026-11-06</title></path>
-<rect x="533.1212" y="94.5" width="54.3485" height="11" rx="5.5" fill="url(#plan-prolite)"><title>Pro 100 · 2026-11-07 — 2026-11-15</title></rect>
-<rect x="587.4697" y="94.5" width="143.8636" height="11" rx="5.5" fill="url(#plan-pro)"><title>Pro 200 · 2026-11-15 — 2026-12-07</title></rect>
-<path d="M 731.33 100 H 744.12" fill="none" stroke="#8B98B1" stroke-width="2" stroke-dasharray="2 4"><title>缺记录 · 2026-12-08 — 2026-12-09</title></path>
-<rect x="744.1212" y="94.5" width="3.1970" height="11" rx="5.5" fill="url(#plan-plus)"><title>Plus · 2026-12-10 — 2026-12-10</title></rect>
-<rect x="747.3182" y="94.5" width="124.6818" height="11" rx="5.5" fill="url(#plan-prolite)"><title>Pro 100 · 2026-12-10 — 2026-12-29</title></rect>
-<circle cx="533.1212" cy="100" r="5.4000" fill="none" stroke="#BB9AF7" stroke-width="1.0000" stroke-opacity=".22" pointer-events="none"/>
-<circle cx="533.1212" cy="100" r="3.0000" fill="#0B0F18" stroke="#BB9AF7" stroke-width="1.5000" pointer-events="none"/>
-<circle cx="587.4697" cy="100" r="5.4000" fill="none" stroke="#E0AF68" stroke-width="1.0000" stroke-opacity=".22" pointer-events="none"/>
-<circle cx="587.4697" cy="100" r="3.0000" fill="#0B0F18" stroke="#E0AF68" stroke-width="1.5000" pointer-events="none"/>
-<circle cx="744.1212" cy="100" r="1.3811" fill="none" stroke="#7AA2F7" stroke-width="0.2558" stroke-opacity=".22" pointer-events="none"/>
-<circle cx="744.1212" cy="100" r="0.7673" fill="#0B0F18" stroke="#7AA2F7" stroke-width="0.3836" pointer-events="none"/>
-<circle cx="747.3182" cy="100" r="1.3811" fill="none" stroke="#BB9AF7" stroke-width="0.2558" stroke-opacity=".22" pointer-events="none"/>
-<circle cx="747.3182" cy="100" r="0.7673" fill="#0B0F18" stroke="#BB9AF7" stroke-width="0.3836" pointer-events="none"/>
+<rect x="28.0000" y="94.5" width="484.9851" height="11" rx="5.5" fill="url(#plan-plus)"><title>Plus · 2026-08-20 — 2026-11-04</title></rect>
+<path d="M 512.99 100 H 525.58" fill="none" stroke="#8B98B1" stroke-width="2" stroke-dasharray="2 4"><title>缺记录 · 2026-11-05 — 2026-11-06</title></path>
+<rect x="525.5821" y="94.5" width="53.5373" height="11" rx="5.5" fill="url(#plan-prolite)"><title>Pro 100 · 2026-11-07 — 2026-11-15</title></rect>
+<rect x="579.1194" y="94.5" width="141.7164" height="11" rx="5.5" fill="url(#plan-pro)"><title>Pro 200 · 2026-11-15 — 2026-12-07</title></rect>
+<path d="M 720.84 100 H 733.43" fill="none" stroke="#8B98B1" stroke-width="2" stroke-dasharray="2 4"><title>缺记录 · 2026-12-08 — 2026-12-09</title></path>
+<rect x="733.4328" y="94.5" width="3.1493" height="11" rx="5.5" fill="url(#plan-plus)"><title>Plus · 2026-12-10 — 2026-12-10</title></rect>
+<rect x="736.5821" y="94.5" width="135.4179" height="11" rx="5.5" fill="url(#plan-prolite)"><title>Pro 100 · 2026-12-10 — 2026-12-31</title></rect>
+<circle cx="525.5821" cy="100" r="5.4000" fill="none" stroke="#BB9AF7" stroke-width="1.0000" stroke-opacity=".22" pointer-events="none"/>
+<circle cx="525.5821" cy="100" r="3.0000" fill="#0B0F18" stroke="#BB9AF7" stroke-width="1.5000" pointer-events="none"/>
+<circle cx="579.1194" cy="100" r="5.4000" fill="none" stroke="#E0AF68" stroke-width="1.0000" stroke-opacity=".22" pointer-events="none"/>
+<circle cx="579.1194" cy="100" r="3.0000" fill="#0B0F18" stroke="#E0AF68" stroke-width="1.5000" pointer-events="none"/>
+<circle cx="733.4328" cy="100" r="1.3605" fill="none" stroke="#7AA2F7" stroke-width="0.2519" stroke-opacity=".22" pointer-events="none"/>
+<circle cx="733.4328" cy="100" r="0.7558" fill="#0B0F18" stroke="#7AA2F7" stroke-width="0.3779" pointer-events="none"/>
+<circle cx="736.5821" cy="100" r="1.3605" fill="none" stroke="#BB9AF7" stroke-width="0.2519" stroke-opacity=".22" pointer-events="none"/>
+<circle cx="736.5821" cy="100" r="0.7558" fill="#0B0F18" stroke="#BB9AF7" stroke-width="0.3779" pointer-events="none"/>
 <path d="M 28.00 110 V 116" stroke="#49556C"/>
 <text x="28" y="129" fill="#9AA7C0" font-size="11" text-anchor="start" font-weight="400" letter-spacing="0">08/20</text>
 <path d="M 872.00 110 V 116" stroke="#49556C"/>
-<text x="872" y="129" fill="#9AA7C0" font-size="11" text-anchor="end" font-weight="400" letter-spacing="0">12/29</text>
-<path d="M 104.73 110 V 116" stroke="#49556C"/>
-<text x="104.73" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">09/01</text>
-<path d="M 296.55 110 V 116" stroke="#49556C"/>
-<text x="296.55" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">10/01</text>
-<path d="M 494.76 110 V 116" stroke="#49556C"/>
-<text x="494.76" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">11/01</text>
-<path d="M 513.94 90 V 85" stroke="#49556C"/>
-<text x="513.94" y="77" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">11/04</text>
-<path d="M 584.27 110 V 116" stroke="#49556C"/>
-<text x="584.27" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">11/15</text>
-<path d="M 686.58 110 V 116" stroke="#49556C"/>
-<text x="686.58" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">12/01</text>
-<path d="M 724.94 90 V 85" stroke="#49556C"/>
-<text x="724.94" y="77" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">12/07</text>
-<path d="M 744.12 110 V 116" stroke="#49556C"/>
-<text x="744.12" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">12/10</text>
+<text x="872" y="129" fill="#9AA7C0" font-size="11" text-anchor="end" font-weight="400" letter-spacing="0">12/31</text>
+<path d="M 103.58 110 V 116" stroke="#49556C"/>
+<text x="103.58" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">09/01</text>
+<path d="M 292.54 110 V 116" stroke="#49556C"/>
+<text x="292.54" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">10/01</text>
+<path d="M 487.79 110 V 116" stroke="#49556C"/>
+<text x="487.79" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">11/01</text>
+<path d="M 506.69 90 V 85" stroke="#49556C"/>
+<text x="506.69" y="77" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">11/04</text>
+<path d="M 575.97 110 V 116" stroke="#49556C"/>
+<text x="575.97" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">11/15</text>
+<path d="M 676.75 110 V 116" stroke="#49556C"/>
+<text x="676.75" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">12/01</text>
+<path d="M 714.54 90 V 85" stroke="#49556C"/>
+<text x="714.54" y="77" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">12/07</text>
+<path d="M 733.43 110 V 116" stroke="#49556C"/>
+<text x="733.43" y="129" fill="#9AA7C0" font-size="11" text-anchor="middle" font-weight="400" letter-spacing="0">12/10</text>
 <rect x="28" y="148" width="202" height="25" rx="12.5" fill="#131824" stroke="#252E42"/>
 <circle cx="76.80" cy="160.5" r="3" fill="#7AA2F7"/>
 <text x="135" y="165" fill="#7AA2F7" font-size="12" text-anchor="middle" font-weight="400" letter-spacing="0">Plus · 78 天</text>
 <rect x="242" y="148" width="202" height="25" rx="12.5" fill="#131824" stroke="#252E42"/>
 <circle cx="278.74" cy="160.5" r="3" fill="#BB9AF7"/>
-<text x="349" y="165" fill="#BB9AF7" font-size="12" text-anchor="middle" font-weight="400" letter-spacing="0">Pro 100 · 29 天</text>
+<text x="349" y="165" fill="#BB9AF7" font-size="12" text-anchor="middle" font-weight="400" letter-spacing="0">Pro 100 · 31 天</text>
 <rect x="456" y="148" width="202" height="25" rx="12.5" fill="#131824" stroke="#252E42"/>
 <circle cx="492.74" cy="160.5" r="3" fill="#E0AF68"/>
 <text x="563" y="165" fill="#E0AF68" font-size="12" text-anchor="middle" font-weight="400" letter-spacing="0">Pro 200 · 23 天</text>
